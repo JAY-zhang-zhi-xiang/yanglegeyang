@@ -1,0 +1,26 @@
+{
+  "name": "sheep-cards-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "东小龙消消乐 —— 网页端 / 微信小程序端 / 管理后台完整可部署项目（零第三方依赖）",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node --no-warnings server/index.js",
+    "dev": "node --no-warnings --watch server/index.js",
+    "sync": "node scripts/sync-shared.js",
+    "test": "node scripts/web-test.js && node scripts/core-test.js && node scripts/e2e-test.js && node scripts/wx-test.js && node scripts/admin-test.js",
+    "test:core": "node scripts/core-test.js",
+    "test:api": "node scripts/e2e-test.js",
+    "test:wx": "node scripts/wx-test.js",
+    "test:web": "node scripts/web-test.js",
+    "test:admin": "node scripts/admin-test.js",
+    "generate:cards": "node scripts/generate-user-card-assets.js",
+    "generate:ui": "node scripts/generate-ui-assets.js"
+  },
+  "devDependencies": {
+    "@fortawesome/fontawesome-free": "^7.3.1",
+    "sharp": "^0.35.6"
+  }
+}

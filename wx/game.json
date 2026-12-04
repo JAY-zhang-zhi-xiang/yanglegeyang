@@ -1,0 +1,9 @@
+{
+  "deviceOrientation": "portrait",
+  "showStatusBar": false,
+  "networkTimeout": {
+    "request": 12000,
+    "downloadFile": 12000
+  },
+  "resizable": false
+}

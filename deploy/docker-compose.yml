@@ -1,0 +1,30 @@
+services:
+  sheep:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: sheep-cards:latest
+    container_name: sheep-cards
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    environment:
+      # ⚠️ 上线前务必改掉这两个密钥（改完重启，旧 token / 旧签名的关卡会失效）
+      JWT_SECRET: "please-change-this-jwt-secret"
+      SIGN_SECRET: "please-change-this-sign-secret"
+      # 首次启动创建的管理员账号（只在库为空时生效）
+      ADMIN_USER: "admin"
+      ADMIN_PASS: "change-me-on-first-login"
+      # 允许跨域的来源，多个用逗号分隔；同域部署可保持 *
+      CORS_ORIGIN: "*"
+      # 反作弊：每张牌的最短耗时（毫秒）
+      MIN_MS_PER_TILE: "180"
+      # 在 nginx 后面时打开，才能拿到真实 IP 做限流
+      TRUST_PROXY: "1"
+    volumes:
+      - ../data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8787/api/healthz"]
+      interval: 30s
+      timeout: 4s
+      retries: 3

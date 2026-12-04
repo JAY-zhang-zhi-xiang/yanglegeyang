@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>管理后台 · 羊了个羊 职业牌</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#0d1017; --panel:#151a24; --panel2:#1b2130; --line:rgba(255,255,255,.08);
+    --txt:#e8edf7; --dim:#8b97ae; --accent:#ffd166; --green:#4ade80; --red:#f87171; --blue:#38bdf8;
+  }
+  body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
+  button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  input,select,textarea{font-family:inherit;font-size:14px;color:var(--txt);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:9px;padding:9px 12px;outline:none;width:100%}
+  input:focus,select:focus,textarea:focus{border-color:rgba(255,209,102,.5)}
+  ::-webkit-scrollbar{width:8px;height:8px}
+  ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:4px}
+
+  /* ---------- 登录 ---------- */
+  #login{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#1a2233,#0b0e14 70%)}
+  #login .box{width:330px;padding:34px 28px;background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  #login h1{font-size:20px;margin-bottom:6px}
+  #login p{color:var(--dim);font-size:13px;margin-bottom:22px}
+  #login label{display:block;font-size:12px;color:var(--dim);margin:14px 0 6px}
+  #login .btn{widtH:100%;margin-top:22px;padding:12px;border-radius:11px;background:linear-gradient(135deg,#ffd166,#ffb347);color:#1a2030;font-weight:700;font-size:15px;width:100%}
+  #login .err{color:var(--red);font-size:12.5px;margin-top:12px;min-height:16px}
+  #login .hint{color:var(--dim);font-size:11.5px;line-height:1.7;margin-top:4px;padding-top:12px;border-top:1px solid var(--line)}
+  #login .hint b{color:var(--accent);font-weight:600}
+
+  /* ---------- 布局 ---------- */
+  #app{display:none;height:100vh;grid-template-columns:210px 1fr}
+  #app.on{display:grid}
+  aside{background:var(--panel);border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:4px}
+  aside .brand{font-size:15px;font-weight:700;padding:6px 10px 16px;display:flex;align-items:center;gap:8px}
+  aside .brand span{font-size:18px}
+  aside button{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--dim);font-size:13.5px;text-align:left;width:100%}
+  aside button:hover{background:rgba(255,255,255,.05);color:var(--txt)}
+  aside button.on{background:rgba(255,209,102,.14);color:var(--accent);font-weight:600}
+  aside .spacer{flex:1}
+  aside .who{padding:10px 12px;font-size:12px;color:var(--dim);border-top:1px solid var(--line);margin-top:8px;display:flex;justify-content:space-between;align-items:center}
+  aside .who button{color:var(--red);font-size:12px;padding:4px}
+
+  main{overflow:auto;padding:24px 28px 60px}
+  h2.page{font-size:19px;margin-bottom:18px;display:flex;align-items:center;gap:12px}
+  h2.page .actions{margin-left:auto;display:flex;gap:8px}
+
+  .btn{padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.06);font-size:13px;font-weight:600}
+  .btn:hover{background:rgba(255,255,255,.12)}
+  .btn.primary{background:linear-gradient(135deg,#ffd166,#ffb347);color:#1a2030;border:0}
+  .btn.danger{color:var(--red);border-color:rgba(248,113,113,.3)}
+  .btn.sm{padding:5px 10px;font-size:12px;border-radius:8px}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:22px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .card .k{font-size:12px;color:var(--dim);margin-bottom:8px}
+  .card .v{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+  .card .v small{font-size:13px;color:var(--dim);font-weight:400;margin-left:4px}
+
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
+  .panel h3{font-size:14px;margin-bottom:14px;color:var(--dim);font-weight:600}
+
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;padding:9px 10px;color:var(--dim);font-weight:500;font-size:12px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.04);white-space:nowrap}
+  tr:hover td{background:rgba(255,255,255,.02)}
+  .tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:600}
+  .tag.on{background:rgba(74,222,128,.15);color:var(--green)}
+  .tag.off{background:rgba(139,151,174,.15);color:var(--dim)}
+  .tag.win{background:rgba(74,222,128,.15);color:var(--green)}
+  .tag.lose{background:rgba(248,113,113,.15);color:var(--red)}
+
+  .bars{display:flex;align-items:flex-end;gap:10px;height:120px;padding-top:10px}
+  .bars .b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%}
+  .bars .b i{display:block;width:100%;max-width:34px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#42d3f5,#2563eb);min-height:2px}
+  .bars .b span{font-size:10.5px;color:var(--dim)}
+
+  .grid-assets{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px}
+  .asset{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}
+  .asset img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px;display:block;background:#232a3a}
+  .asset .nm{font-size:11.5px;color:var(--dim);margin-top:7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .asset .ops{display:flex;gap:4px;margin-top:6px}
+  .asset .ops button{flex:1;font-size:11px;padding:3px;border-radius:6px;background:rgba(255,255,255,.06);color:var(--dim)}
+  .asset .ops button:hover{color:var(--txt)}
+
+  .formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .formgrid label{display:block;font-size:12px;color:var(--dim);margin-bottom:5px}
+  .field{margin-bottom:12px}
+
+  .modal{position:fixed;inset:0;background:rgba(6,8,12,.72);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding:40px 20px;overflow:auto;z-index:50}
+  .modal.on{display:flex}
+  .modal .sheet{width:100%;max-width:640px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
+  .modal .sheet h3{font-size:16px;margin-bottom:18px}
+  .modal .foot{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+
+  .pv{margin-top:6px;padding:12px 14px;border-radius:11px;background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.18);font-size:12.5px;line-height:1.9;color:#a9c6dd}
+  .pv.bad{background:rgba(248,113,113,.08);border-color:rgba(248,113,113,.22);color:#f0a9a9}
+
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);padding:10px 18px;border-radius:11px;background:#222a3a;border:1px solid var(--line);font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:99}
+  .toast.on{opacity:1}
+  .empty{color:var(--dim);text-align:center;padding:26px;font-size:13px}
+  .pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:14px;font-size:12.5px;color:var(--dim)}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div class="box">
+    <h1>🐑 管理后台</h1>
+    <p>羊了个羊 · 职业牌</p>
+    <label>账号</label>
+    <input id="lgUser" autocomplete="username" placeholder="admin">
+    <label>密码</label>
+    <input id="lgPass" type="password" autocomplete="current-password" placeholder="••••••">
+    <button class="btn primary" id="lgBtn">登录</button>
+    <div class="err" id="lgErr"></div>
+    <div class="hint">首次启动默认账号 <b>admin</b> / <b>admin123</b>，登录后请到「系统设置」修改。</div>
+  </div>
+</div>
+
+<div id="app">
+  <aside>
+    <div class="brand"><span>🐑</span> 管理后台</div>
+    <button data-view="dash" class="on">📊 仪表盘</button>
+    <button data-view="levels">🎯 关卡管理</button>
+    <button data-view="assets">🖼 牌面素材</button>
+    <button data-view="rank">🏆 排行榜</button>
+    <button data-view="players">👤 玩家</button>
+    <button data-view="plays">📝 对局记录</button>
+    <button data-view="config">⚙️ 系统设置</button>
+    <div class="spacer"></div>
+    <div class="who"><span id="whoName">admin</span><button id="logout">退出</button></div>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var TOKEN_KEY = 'sheep.admin.token';
+  var USER_KEY = 'sheep.admin.user';
+  var state = { view: 'dash', levels: [], page: 1 };
+
+  /* ---------------- 工具 ---------------- */
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(t._t); t._t = setTimeout(function () { t.classList.remove('on'); }, 2000);
+  }
+  function token() { return localStorage.getItem(TOKEN_KEY) || ''; }
+  function fmtTime(ts) {
+    if (!ts) return '-';
+    var d = new Date(ts);
+    var p = function (n) { return n < 10 ? '0' + n : n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function fmtDur(ms) {
+    if (!ms) return '-';
+    return (ms / 1000).toFixed(1) + 's';
+  }
+
+  /* ---------------- API ---------------- */
+  var LOGIN_PATH = '/api/admin/login';
+
+  function api(method, path, body) {
+    var opt = { method: method, headers: {} };
+    if (token()) opt.headers['authorization'] = 'Bearer ' + token();
+    if (body !== undefined) {
+      opt.headers['content-type'] = 'application/json';
+      opt.body = JSON.stringify(body);
+    }
+    var isLogin = path === LOGIN_PATH;
+    return fetch(path, opt).then(function (res) {
+      return res.text().then(function (text) {
+        var data = null;
+        try { data = JSON.parse(text); } catch (e) {}
+        var msg = (data && data.error) || ('HTTP ' + res.status);
+
+        // 登录接口自己的 401 是「账号或密码错误」，不能当成会话过期
+        if (res.status === 401 && !isLogin) {
+          localStorage.removeItem(TOKEN_KEY);
+          showLogin('登录已过期，请重新登录');
+        }
+        if (!res.ok) {
+          var err = new Error(msg);
+          err.status = res.status;
+          err.data = data;
+          throw err;
+        }
+        return data;
+      });
+    });
+  }
+
+  /* ---------------- 登录 ---------------- */
+  function showLogin(msg) {
+    $('app').classList.remove('on');
+    $('login').style.display = 'flex';
+    $('lgErr').textContent = msg || '';
+  }
+  function showApp() {
+    $('login').style.display = 'none';
+    $('app').classList.add('on');
+    $('whoName').textContent = localStorage.getItem(USER_KEY) || 'admin';
+    switchView('dash');
+  }
+
+  $('lgBtn').onclick = function () {
+    var u = $('lgUser').value.trim();
+    var p = $('lgPass').value;
+    if (!u || !p) { $('lgErr').textContent = '请输入账号和密码'; return; }
+    $('lgBtn').disabled = true;
+    api('POST', '/api/admin/login', { username: u, password: p }).then(function (r) {
+      localStorage.setItem(TOKEN_KEY, r.token);
+      localStorage.setItem(USER_KEY, r.username);
+      $('lgBtn').disabled = false;
+      showApp();
+    }).catch(function (e) {
+      $('lgBtn').disabled = false;
+      $('lgErr').textContent = e.message;
+    });
+  };
+  $('lgPass').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('lgBtn').click(); });
+
+  $('logout').onclick = function () {
+    localStorage.removeItem(TOKEN_KEY);
+    showLogin('');
+  };
+
+  /* ---------------- 视图切换 ---------------- */
+  var navBtns = Array.prototype.slice.call(document.querySelectorAll('aside button[data-view]'));
+  navBtns.forEach(function (b) {
+    b.onclick = function () { switchView(b.getAttribute('data-view')); };
+  });
+
+  function switchView(v) {
+    state.view = v;
+    navBtns.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-view') === v); });
+    $('main').innerHTML = '<div class="empty">加载中…</div>';
+    ({ dash: viewDash, levels: viewLevels, assets: viewAssets, rank: viewRank,
+       players: viewPlayers, plays: viewPlays, config: viewConfig }[v] || viewDash)();
+  }
+
+  /* ---------------- 仪表盘 ---------------- */
+  function viewDash() {
+    api('GET', '/api/admin/stats').then(function (d) {
+      var maxDaily = Math.max.apply(null, d.daily.map(function (x) { return x.plays; }).concat([1]));
+      var bars = d.daily.map(function (x) {
+        var h = Math.round(x.plays / maxDaily * 100);
+        return '<div class="b" title="' + x.d + '：' + x.plays + ' 局">' +
+          '<i style="height:' + Math.max(2, h) + '%"></i><span>' + x.d.slice(5) + '</span></div>';
+      }).join('') || '<div class="empty">暂无数据</div>';
+
+      $('main').innerHTML =
+        '<h2 class="page">仪表盘</h2>' +
+        '<div class="cards">' +
+          card('总玩家', d.players.total, '人') +
+          card('今日活跃', d.players.todayActive, '人') +
+          card('总对局', d.plays.total, '局') +
+          card('通关率', d.plays.winRate, '%') +
+        '</div>' +
+        '<div class="panel"><h3>近 7 天对局量</h3><div class="bars">' + bars + '</div></div>' +
+        '<div class="panel"><h3>关卡表现</h3>' +
+          '<table><thead><tr><th>关卡</th><th>状态</th><th>对局</th><th>通关</th><th>通关率</th><th>平均用时</th></tr></thead><tbody>' +
+          d.levels.map(function (l) {
+            return '<tr><td>' + esc(l.name) + '</td>' +
+              '<td><span class="tag ' + (l.enabled ? 'on' : 'off') + '">' + (l.enabled ? '开放' : '停用') + '</span></td>' +
+              '<td>' + l.plays + '</td><td>' + l.wins + '</td>' +
+              '<td>' + l.winRate + '%</td><td>' + fmtDur(l.avgDurationMs) + '</td></tr>';
+          }).join('') +
+          '</tbody></table></div>';
+    }).catch(function (e) { $('main').innerHTML = '<div class="empty">加载失败：' + esc(e.message) + '</div>'; });
+  }
+
+  function card(k, v, unit) {
+    return '<div class="card"><div class="k">' + k + '</div><div class="v">' + v +
+      (unit ? '<small>' + unit + '</small>' : '') + '</div></div>';
+  }
+
+  /* ---------------- 关卡管理 ---------------- */
+  function viewLevels() {
+    api('GET', '/api/admin/levels').then(function (d) {
+      state.levels = d.list;
+      $('main').innerHTML =
+        '<h2 class="page">关卡管理<div class="actions">' +
+          '<button class="btn primary" id="addLv">+ 新建关卡</button></div></h2>' +
+        '<div class="panel"><table><thead><tr>' +
+          '<th>#</th><th>关卡名</th><th>图案</th><th>每种</th><th>总牌</th><th>层数</th><th>网格</th>' +
+          '<th>张力</th><th>种子</th><th>排序</th><th>状态</th><th>操作</th>' +
+          '</tr></thead><tbody>' +
+          d.list.map(function (l, i) {
+            return '<tr>' +
+              '<td>' + (i + 1) + '</td>' +
+              '<td>' + esc(l.name) + '</td>' +
+              '<td>' + l.types + '</td><td>' + l.per_type + '</td><td>' + (l.types * l.per_type) + '</td>' +
+              '<td>' + l.layers + '</td><td>' + l.cols + '×' + l.rows + '</td>' +
+              '<td>' + l.tension + '</td>' +
+              '<td style="font-variant-numeric:tabular-nums;color:#8b97ae">' + l.seed + '</td>' +
+              '<td>' + l.sort + '</td>' +
+              '<td><span class="tag ' + (l.enabled ? 'on' : 'off') + '">' + (l.enabled ? '开放' : '停用') + '</span></td>' +
+              '<td>' +
+                '<button class="btn sm" data-act="edit" data-id="' + l.id + '">编辑</button> ' +
+                '<button class="btn sm" data-act="seed" data-id="' + l.id + '">换种子</button> ' +
+                '<button class="btn sm danger" data-act="del" data-id="' + l.id + '">删除</button>' +
+              '</td></tr>';
+          }).join('') +
+        '</tbody></table></div>';
+
+      $('addLv').onclick = function () { openLevelEditor(null); };
+      $('main').querySelectorAll('button[data-act]').forEach(function (b) {
+        var id = parseInt(b.getAttribute('data-id'), 10);
+        var act = b.getAttribute('data-act');
+        b.onclick = function () {
+          if (act === 'edit') return openLevelEditor(state.levels.find(function (x) { return x.id === id; }));
+          if (act === 'seed') {
+            if (!confirm('重新生成这一关的盘面？（所有玩家的关卡布局都会变）')) return;
+            return api('POST', '/api/admin/levels/' + id + '/seed', {}).then(function () {
+              toast('已换种子'); viewLevels();
+            }).catch(function (e) { toast(e.message); });
+          }
+          if (act === 'del') {
+            if (!confirm('确定删除这一关？')) return;
+            return api('DELETE', '/api/admin/levels/' + id).then(function () {
+              toast('已删除'); viewLevels();
+            }).catch(function (e) { toast(e.message); });
+          }
+        };
+      });
+    }).catch(function (e) { $('main').innerHTML = '<div class="empty">加载失败：' + esc(e.message) + '</div>'; });
+  }
+
+  function openLevelEditor(lv) {
+    var isNew = !lv;
+    lv = lv || { name: '新关卡', types: 10, per_type: 6, layers: 3, cols: 7, rows: 8, tension: 0.55, sort: 99, enabled: 1, seed: 0 };
+
+    $('sheet').innerHTML =
+      '<h3>' + (isNew ? '新建关卡' : '编辑关卡：' + esc(lv.name)) + '</h3>' +
+      '<div class="field"><label>关卡名</label><input id="fName" value="' + esc(lv.name) + '" maxlength="40"></div>' +
+      '<div class="formgrid">' +
+        field('fTypes', '图案种类（2-26）', lv.types, 'number') +
+        field('fPer', '每种张数（3 的倍数）', lv.per_type, 'number') +
+        field('fLayers', '层数（1-8）', lv.layers, 'number') +
+        field('fCols', '网格列（4-12）', lv.cols, 'number') +
+        field('fRows', '网格行（4-12）', lv.rows, 'number') +
+        field('fTension', '张力 0-1（越低越难）', lv.tension, 'number') +
+        field('fSort', '排序', lv.sort, 'number') +
+        field('fSeed', '种子（0=自动）', lv.seed, 'number') +
+      '</div>' +
+      '<div class="field" style="margin-top:6px"><label>状态</label>' +
+        '<select id="fEnabled"><option value="1"' + (lv.enabled ? ' selected' : '') + '>开放</option>' +
+        '<option value="0"' + (!lv.enabled ? ' selected' : '') + '>停用</option></select></div>' +
+      '<div id="pvBox"></div>' +
+      '<div class="foot">' +
+        '<button class="btn" id="pvBtn">试算一下</button>' +
+        '<button class="btn" id="cancelBtn">取消</button>' +
+        '<button class="btn primary" id="saveBtn">保存</button>' +
+      '</div>';
+
+    $('modal').classList.add('on');
+
+    function collect() {
+      return {
+        name: $('fName').value.trim() || '未命名',
+        types: +$('fTypes').value,
+        per_type: +$('fPer').value,
+        layers: +$('fLayers').value,
+        cols: +$('fCols').value,
+        rows: +$('fRows').value,
+        tension: +$('fTension').value,
+        sort: +$('fSort').value,
+        enabled: +$('fEnabled').value,
+        seed: +$('fSeed').value || 0
+      };
+    }
+
+    function renderPv(pv) {
+      if (!pv) { $('pvBox').innerHTML = ''; return; }
+      var ok = pv.solvable;
+      $('pvBox').innerHTML = '<div class="pv' + (ok ? '' : ' bad') + '">' +
+        (ok ? '✅ 可通关' : '❌ 不可用') + '　总牌 <b>' + pv.total + '</b>　层数 <b>' + pv.layers + '</b>' +
+        '<br>初始可点 <b>' + pv.initialFree + '</b> 张　槽位峰值 <b>' + pv.maxSlot + '</b> / 7' +
+        '　最短时限 <b>' + (pv.minDurationMs / 1000).toFixed(0) + 's</b>　试算耗时 <b>' + pv.genMs + 'ms</b>' +
+        (pv.error ? '<br>⚠️ ' + esc(pv.error) : '') + '</div>';
+    }
+
+    $('pvBtn').onclick = function () {
+      api('POST', '/api/admin/levels/preview', collect()).then(renderPv).catch(function (e) { toast(e.message); });
+    };
+    $('cancelBtn').onclick = closeModal;
+    $('saveBtn').onclick = function () {
+      var body = collect();
+      var p = isNew ? api('POST', '/api/admin/levels', body)
+                    : api('PUT', '/api/admin/levels/' + lv.id, body);
+      p.then(function (r) {
+        if (r.preview) renderPv(r.preview);
+        toast(isNew ? '已创建' : '已保存');
+        closeModal(); viewLevels();
+      }).catch(function (e) {
+        toast(e.message);
+        if (e.preview) renderPv(e.preview);
+      });
+    };
+
+    // 首次打开自动试算一次
+    setTimeout(function () { $('pvBtn').click(); }, 60);
+  }
+
+  function field(id, label, val, type) {
+    return '<div><label>' + label + '</label><input id="' + id + '" type="' + (type || 'text') + '" value="' + val + '"></div>';
+  }
+
+  function closeModal() { $('modal').classList.remove('on'); }
+
+  /* ---------------- 素材 ---------------- */
+  function viewAssets() {
+    api('GET', '/api/admin/assets').then(function (d) {
+      $('main').innerHTML =
+        '<h2 class="page">牌面素材<div class="actions">' +
+          '<label class="btn primary" style="display:inline-block">+ 上传图片' +
+          '<input type="file" id="upFile" accept="image/*" style="display:none"></label>' +
+        '</div></h2>' +
+        '<div class="panel"><div class="grid-assets">' +
+        d.list.map(function (a) {
+          return '<div class="asset"><img src="/img/' + esc(a.file) + '" loading="lazy" alt="">' +
+            '<div class="nm" title="' + esc(a.name) + '">' + esc(a.name) + '</div>' +
+            '<div class="ops"><button data-rename="' + a.id + '">改名</button>' +
+            '<button data-del="' + a.id + '">删除</button></div></div>';
+        }).join('') +
+        '</div></div>';
+
+      $('upFile').onchange = function (e) {
+        var f = e.target.files && e.target.files[0];
+        if (!f) return;
+        if (f.size > 4 * 1024 * 1024) { toast('图片不能超过 4MB'); return; }
+        var fr = new FileReader();
+        fr.onload = function () {
+          api('POST', '/api/admin/assets', { name: f.name.replace(/\.[^.]+$/, ''), dataUrl: fr.result })
+            .then(function () { toast('上传成功'); viewAssets(); })
+            .catch(function (err) { toast(err.message); });
+        };
+        fr.readAsDataURL(f);
+      };
+
+      $('main').querySelectorAll('button[data-rename]').forEach(function (b) {
+        b.onclick = function () {
+          var id = b.getAttribute('data-rename');
+          var cur = d.list.find(function (x) { return String(x.id) === id; });
+          var name = prompt('新的名字', cur ? cur.name : '');
+          if (!name) return;
+          api('PUT', '/api/admin/assets/' + id, { name: name }).then(function () {
+            toast('已保存'); viewAssets();
+          }).catch(function (e) { toast(e.message); });
+        };
+      });
+      $('main').querySelectorAll('button[data-del]').forEach(function (b) {
+        b.onclick = function () {
+          if (!confirm('确定删除这张牌面？')) return;
+          api('DELETE', '/api/admin/assets/' + b.getAttribute('data-del')).then(function () {
+            toast('已删除'); viewAssets();
+          }).catch(function (e) { toast(e.message); });
+        };
+      });
+    }).catch(function (e) { $('main').innerHTML = '<div class="empty">加载失败：' + esc(e.message) + '</div>'; });
+  }
+
+  /* ---------------- 排行榜 ---------------- */
+  function viewRank() {
+    api('GET', '/api/admin/levels').then(function (d) {
+      var opts = d.list.map(function (l) { return '<option value="' + l.id + '">' + esc(l.name) + '</option>'; }).join('');
+      $('main').innerHTML =
+        '<h2 class="page">排行榜</h2>' +
+        '<div class="panel"><div class="field" style="max-width:320px"><label>选择关卡</label>' +
+          '<select id="rankLv">' + opts + '</select></div>' +
+          '<div id="rankBody"><div class="empty">选择关卡后自动加载</div></div></div>';
+
+      $('rankLv').onchange = loadRank;
+      loadRank();
+
+      function loadRank() {
+        var id = $('rankLv').value;
+        api('GET', '/api/admin/leaderboard?levelId=' + id).then(function (r) {
+          if (!r.list.length) { $('rankBody').innerHTML = '<div class="empty">这一关还没有人通关</div>'; return; }
+          $('rankBody').innerHTML = '<table><thead><tr><th>名次</th><th>玩家</th><th>用时</th><th>通关次数</th><th>最近</th></tr></thead><tbody>' +
+            r.list.map(function (x, i) {
+              return '<tr><td>' + (i + 1) + '</td><td>' + esc(x.nickname) + '</td>' +
+                '<td>' + fmtDur(x.durationMs) + '</td><td>' + x.wins + '</td><td>' + fmtTime(x.at) + '</td></tr>';
+            }).join('') + '</tbody></table>';
+        }).catch(function (e) { $('rankBody').innerHTML = '<div class="empty">加载失败：' + esc(e.message) + '</div>'; });
+      }
+    });
+  }
+
+  /* ---------------- 玩家 ---------------- */
+  function viewPlayers(page) {
+    page = page || 1;
+    var q = state.playerQ || '';
+    api('GET', '/api/admin/players?page=' + page + '&size=20&q=' + encodeURIComponent(q)).then(function (d) {
+      $('main').innerHTML =
+        '<h2 class="page">玩家</h2>' +
+        '<div class="panel">' +
+        '<div class="field" style="max-width:300px"><input id="pq" placeholder="搜索昵称或设备号" value="' + esc(q) + '"></div>' +
+        '<table><thead><tr><th>ID</th><th>昵称</th><th>平台</th><th>最高关</th><th>通关</th><th>对局</th><th>注册</th><th>最近活跃</th></tr></thead><tbody>' +
+        (d.list.length ? d.list.map(function (p) {
+          return '<tr><td>' + p.id + '</td><td>' + esc(p.nickname) + '</td><td>' + esc(p.platform) + '</td>' +
+            '<td>' + p.best_level + '</td><td>' + p.total_wins + '</td><td>' + p.total_plays + '</td>' +
+            '<td>' + fmtTime(p.created_at) + '</td><td>' + fmtTime(p.last_seen) + '</td></tr>';
+        }).join('') : '<tr><td colspan="8" class="empty">没有数据</td></tr>') +
+        '</tbody></table>' +
+        pager(d.total, page, 20, 'viewPlayers') +
+        '</div>';
+
+      $('pq').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { state.playerQ = $('pq').value.trim(); viewPlayers(1); }
+      });
+      bindPager('viewPlayers');
+    });
+  }
+
+  /* ---------------- 对局 ---------------- */
+  function viewPlays(page) {
+    page = page || 1;
+    var lv = state.playsLv || '';
+    var rs = state.playsRs || '';
+    api('GET', '/api/admin/levels').then(function (ld) {
+      api('GET', '/api/admin/plays?page=' + page + '&size=20&levelId=' + lv + '&result=' + rs).then(function (d) {
+        $('main').innerHTML =
+          '<h2 class="page">对局记录</h2>' +
+          '<div class="panel">' +
+          '<div class="formgrid" style="max-width:520px;margin-bottom:14px">' +
+            '<div><label>关卡</label><select id="fLv"><option value="">全部</option>' +
+              ld.list.map(function (l) { return '<option value="' + l.id + '"' + (String(l.id) === String(lv) ? ' selected' : '') + '>' + esc(l.name) + '</option>'; }).join('') +
+            '</select></div>' +
+            '<div><label>结果</label><select id="fRs"><option value="">全部</option>' +
+              '<option value="win"' + (rs === 'win' ? ' selected' : '') + '>通关</option>' +
+              '<option value="lose"' + (rs === 'lose' ? ' selected' : '') + '>失败</option>' +
+            '</select></div>' +
+          '</div>' +
+          '<table><thead><tr><th>ID</th><th>玩家</th><th>关卡</th><th>结果</th><th>用时</th><th>步数</th><th>时间</th></tr></thead><tbody>' +
+          (d.list.length ? d.list.map(function (p) {
+            return '<tr><td>' + p.id + '</td><td>' + esc(p.nickname || '-') + '</td>' +
+              '<td>' + esc(p.level_name || '-') + '</td>' +
+              '<td><span class="tag ' + (p.result === 'win' ? 'win' : 'lose') + '">' + (p.result === 'win' ? '通关' : '失败') + '</span></td>' +
+              '<td>' + fmtDur(p.duration_ms) + '</td><td>' + p.moves + '</td><td>' + fmtTime(p.created_at) + '</td></tr>';
+          }).join('') : '<tr><td colspan="7" class="empty">没有数据</td></tr>') +
+          '</tbody></table>' +
+          pager(d.total, page, 20, 'viewPlays') +
+          '</div>';
+
+        $('fLv').onchange = function () { state.playsLv = $('fLv').value; viewPlays(1); };
+        $('fRs').onchange = function () { state.playsRs = $('fRs').value; viewPlays(1); };
+        bindPager('viewPlays');
+      });
+    });
+  }
+
+  /* ---------------- 分页 ---------------- */
+  function pager(total, page, size, fnName) {
+    var pages = Math.max(1, Math.ceil(total / size));
+    return '<div class="pager"><span>共 ' + total + ' 条 · 第 ' + page + '/' + pages + ' 页</span>' +
+      '<button class="btn sm" data-pg="' + Math.max(1, page - 1) + '">上一页</button>' +
+      '<button class="btn sm" data-pg="' + Math.min(pages, page + 1) + '">下一页</button></div>';
+  }
+  function bindPager(fnName) {
+    $('main').querySelectorAll('button[data-pg]').forEach(function (b) {
+      b.onclick = function () {
+        var p = parseInt(b.getAttribute('data-pg'), 10);
+        if (fnName === 'viewPlayers') viewPlayers(p); else viewPlays(p);
+      };
+    });
+  }
+
+  /* ---------------- 设置 ---------------- */
+  function viewConfig() {
+    api('GET', '/api/admin/config').then(function (c) {
+      $('main').innerHTML =
+        '<h2 class="page">系统设置</h2>' +
+        '<div class="panel"><h3>游戏公告</h3>' +
+          '<div class="field"><label>公告内容（显示在玩家端顶部）</label>' +
+            '<textarea id="cAnn" rows="3">' + esc(c.announce) + '</textarea></div>' +
+          '<div class="field"><label><input type="checkbox" id="cAnnOn" style="width:auto;margin-right:8px"' +
+            (c.announce_enabled ? ' checked' : '') + '>开启公告</label></div>' +
+          '<div class="field"><label><input type="checkbox" id="cLb" style="width:auto;margin-right:8px"' +
+            (c.leaderboard_enabled ? ' checked' : '') + '>开启排行榜</label></div>' +
+          '<div class="field"><label><input type="checkbox" id="cSu" style="width:auto;margin-right:8px"' +
+            (c.signup_open ? ' checked' : '') + '>允许新玩家进入</label></div>' +
+          '<div class="field" style="max-width:360px"><label>关卡模式（每个玩家看到的盘面）</label>' +
+            '<select id="cMode">' +
+              '<option value="per_player">每人每天一套（推荐，重开不换）</option>' +
+              '<option value="shared">所有人同一盘面（竞速榜最公平）</option>' +
+              '<option value="per_play">每局随机（能反复重开刷手气）</option>' +
+            '</select></div>' +
+          '<button class="btn primary" id="saveCfg">保存配置</button>' +
+        '</div>' +
+        '<div class="panel"><h3>修改密码</h3>' +
+          '<div class="formgrid" style="max-width:520px">' +
+            '<div><label>原密码</label><input id="pOld" type="password"></div>' +
+            '<div><label>新密码（至少 6 位）</label><input id="pNew" type="password"></div>' +
+          '</div>' +
+          '<div style="margin-top:14px"><button class="btn" id="savePw">修改密码</button></div>' +
+        '</div>';
+
+      $('cMode').value = c.level_mode || 'per_player';
+      $('saveCfg').onclick = function () {
+        api('PUT', '/api/admin/config', {
+          announce: $('cAnn').value,
+          announce_enabled: $('cAnnOn').checked,
+          leaderboard_enabled: $('cLb').checked,
+          signup_open: $('cSu').checked,
+          level_mode: $('cMode').value
+        }).then(function () { toast('已保存'); }).catch(function (e) { toast(e.message); });
+      };
+      $('savePw').onclick = function () {
+        api('POST', '/api/admin/password', { oldPassword: $('pOld').value, newPassword: $('pNew').value })
+          .then(function () { toast('密码已修改，请重新登录'); localStorage.removeItem(TOKEN_KEY); showLogin(''); })
+          .catch(function (e) { toast(e.message); });
+      };
+    });
+  }
+
+  /* ---------------- 启动 ---------------- */
+  $('modal').addEventListener('click', function (e) { if (e.target === $('modal')) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+
+  if (token()) {
+    api('GET', '/api/admin/me').then(showApp).catch(function () { showLogin(''); });
+  } else {
+    showLogin('');
+  }
+})();
+</script>
+</body>
+</html>
