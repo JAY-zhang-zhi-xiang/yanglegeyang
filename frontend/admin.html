@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>管理后台 - 东小龙消消乐</title>
+  <link rel="stylesheet" href="css/zhang_common.css">
+</head>
+<body>
+  <!-- 姓名：张志翔 | 学号：24002060419 | 时间：2026-12-07 | 大模型：GPT-5 Codex -->
+  <section class="zhang_admin_login" id="zhang_admin_login">
+    <form class="zhang_form" id="zhang_admin_login_form">
+      <p class="zhang_eyebrow">管理后台</p>
+      <h1>管理员登录</h1>
+      <div class="zhang_field"><label for="zhang_admin_username">用户名</label><input class="zhang_input" id="zhang_admin_username" value="admin" required></div>
+      <div class="zhang_field"><label for="zhang_admin_password">密码</label><input class="zhang_input" id="zhang_admin_password" type="password" required minlength="6"></div>
+      <button class="zhang_button" type="submit">登录后台</button>
+      <p class="zhang_status" id="zhang_admin_login_status"></p>
+      <a href="index.html">返回网站首页</a>
+    </form>
+  </section>
+  <div class="zhang_admin_shell" id="zhang_admin_app" hidden>
+    <aside class="zhang_admin_sidebar">
+      <h1>东小龙管理台</h1>
+      <nav class="zhang_admin_menu" aria-label="后台导航">
+        <button type="button" data-zhang-view="dashboard" aria-current="page">仪表盘</button>
+        <button type="button" data-zhang-view="levels">关卡管理</button>
+        <button type="button" data-zhang-view="cards">职业牌管理</button>
+        <button type="button" data-zhang-view="announcements">公告管理</button>
+        <button type="button" id="zhang_admin_logout">退出登录</button>
+      </nav>
+    </aside>
+    <main class="zhang_admin_content" id="zhang_admin_content"></main>
+  </div>
+  <dialog class="zhang_dialog" id="zhang_admin_dialog"><div class="zhang_dialog_body"><form id="zhang_admin_form"></form></div></dialog>
+  <script src="js/zhang_common.js"></script>
+  <script src="js/zhang_api.js"></script>
+  <script src="js/zhang_admin.js"></script>
+</body>
+</html>
