@@ -9,6 +9,10 @@
   "scripts": {
     "start": "node --no-warnings server/index.js",
     "dev": "node --no-warnings --watch server/index.js",
+    "course:start": "node backend/app.js",
+    "course:dev": "node --watch backend/app.js",
+    "course:sql": "node backend/scripts/zhang_build_sql.js",
+    "course:check": "node --check backend/app.js && node --check backend/controllers/zhang_auth_controller.js && node --check backend/controllers/zhang_level_controller.js && node --check backend/controllers/zhang_profile_controller.js && node --check backend/controllers/zhang_admin_controller.js && node --check backend/controllers/zhang_ai_controller.js",
     "sync": "node scripts/sync-shared.js",
     "test": "node scripts/web-test.js && node scripts/core-test.js && node scripts/e2e-test.js && node scripts/wx-test.js && node scripts/admin-test.js",
     "test:core": "node scripts/core-test.js",
@@ -22,5 +26,11 @@
   "devDependencies": {
     "@fortawesome/fontawesome-free": "^7.3.1",
     "sharp": "^0.35.6"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mysql2": "^3.26.1"
   }
 }
