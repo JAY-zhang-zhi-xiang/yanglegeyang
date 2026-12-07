@@ -1,5 +1,36 @@
 ﻿# 羊了个羊 · 职业牌
 
+## 课程版信息
+
+> 课程版分支：`course-project`  
+> 学生：张志翔（24002060419）
+
+课程版保留原游戏页面、玩法和视觉资源，并增加多页面前台、普通用户注册登录、URL 参数详情页、个人中心、MySQL 数据库、三实体后台 CRUD、真实统计图表和大模型闯关建议。
+
+### 课程版目录与运行
+
+```text
+frontend/                       原生 HTML、CSS、JavaScript 前台
+  index.html                    原游戏风格首页
+  list.html / detail.html       关卡列表与 URL 参数详情
+  login.html / register.html    玩家登录与注册
+  profile.html                  成绩、收藏和 AI 建议
+  game.html                     原版游戏页面和玩法
+  admin.html                    仪表盘和三实体 CRUD
+backend/                        Express + MySQL 后端
+AGENTS.md                       项目规则
+zhangzhixiang_prompt.md         AI 提示词记录
+```
+
+1. 复制 `backend/.env.example` 为 `backend/.env` 并填写本地数据库配置。
+2. 执行 `npm install`。
+3. 执行 `npm run course:sql` 生成 `backend/zhang_database.sql`，再用 MySQL 8 执行该 SQL。
+4. 执行 `npm run course:start`，访问 `http://localhost:419/`。
+
+课程测试账号密码为 `Zhang123456`；管理员账号为 `admin`，初始密码为 `Admin123456`。发布前必须更换管理员密码、数据库密码和 `ZHANG_JWT_SECRET`。配置 `ZHANG_LLM_API_KEY` 后，个人中心可调用 OpenAI 兼容接口生成闯关建议。
+
+## 原项目说明
+
 三端一后台的完整可部署项目：**网页端（H5）+ 微信小游戏端 + 管理后台 + Node 后端**。
 
 - 用你自己的 26 张职业壁纸做牌面
