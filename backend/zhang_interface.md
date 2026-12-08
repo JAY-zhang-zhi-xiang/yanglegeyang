@@ -19,4 +19,5 @@
 | `/api/admin/:zhang_entity` | POST | 管理员 Token；Body 为该实体允许字段 | `{"code":0,"msg":"新增成功","data":{"zhang_item":{"zhang_id":9}}}` | 2026-12-07 |
 | `/api/admin/:zhang_entity/:zhang_id` | PUT | 管理员 Token；Body 为需要修改的字段 | `{"code":0,"msg":"修改成功","data":{"zhang_item":{"zhang_id":9}}}` | 2026-12-07 |
 | `/api/admin/:zhang_entity/:zhang_id` | DELETE | 管理员 Token；路径示例：`/api/admin/announcements/9` | `{"code":0,"msg":"删除成功","data":{"zhang_deleted":true}}` | 2026-12-07 |
+| `/api/community` | GET | `?zhang_category=new`；分类支持 `hot`、`new`、`official`、`intro` | `{"code":0,"msg":"操作成功","data":{"zhang_category":"new","zhang_summary":{},"zhang_items":[]}}` | 2026-12-07 |
 

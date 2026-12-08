@@ -7,8 +7,11 @@
 
 const zhang_mysql = require('mysql2/promise');
 
+const zhang_database_host = process.env.DB_HOST || '127.0.0.1';
+const zhang_is_local_database = ['127.0.0.1', 'localhost', '::1'].includes(zhang_database_host);
+
 const zhang_pool = zhang_mysql.createPool({
-  host: process.env.DB_HOST || '127.0.0.1',
+  host: zhang_database_host,
   port: Number(process.env.DB_PORT || 3306),
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
@@ -16,7 +19,8 @@ const zhang_pool = zhang_mysql.createPool({
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
-  charset: 'utf8mb4'
+  charset: 'utf8mb4',
+  allowPublicKeyRetrieval: zhang_is_local_database
 });
 
 async function zhang_check_database() {

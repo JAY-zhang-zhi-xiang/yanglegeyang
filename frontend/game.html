@@ -96,6 +96,17 @@
   .home-links { display: flex; align-items: center; gap: 11px; margin-top: 18px; }
   .home-links button { min-height: 36px; padding: 7px 13px; border: 2px solid #2461b2; border-radius: 22px; background: rgba(255,255,255,.84); color: #174b98; font-size: 13px; font-weight: 800; box-shadow: 0 2px 0 #9fc7e2; }
   .home-links button:active { transform: translateY(2px); box-shadow: none; }
+  .course-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; width: min(94vw, 500px); margin-top: 10px; }
+  .course-links a {
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 34px; padding: 6px 11px;
+    border: 2px solid #87432b; border-radius: 19px; background: rgba(255,244,207,.92); color: #79351f;
+    font-size: 12px; font-weight: 800; line-height: 1; text-decoration: none; box-shadow: 0 2px 0 #b4733e;
+    transition: transform .12s ease, background .12s ease;
+  }
+  .course-links a:hover { background: #fff9df; }
+  .course-links a:active { transform: translateY(2px); box-shadow: none; }
+  .course-links a:focus-visible { outline: 3px solid #f0b93c; outline-offset: 2px; }
+  .course-links .ui-icon { width: 18px; height: 18px; }
   .home-caption { margin-top: 10px; color: #6889a2; font-size: 11px; }
 
   .overlay {
@@ -192,6 +203,8 @@
     .mascot-wrap { height: min(34vh, 205px); }
     .primary-action { min-height: 48px; }
     .home-links { margin-top: 12px; }
+    .course-links { margin-top: 8px; gap: 6px; }
+    .course-links a { min-height: 30px; padding: 4px 8px; font-size: 11px; }
   }
   @media (min-height: 651px) and (max-height: 760px) {
     .home-screen h1 { font-size: clamp(34px, 8vw, 44px); }
@@ -285,6 +298,12 @@
       <button id="homeRank"><img class="ui-icon" src="images/ui/rank.png?v=ui-art-v2" alt="">排行榜</button>
       <button id="homeSettings"><img class="ui-icon" src="images/ui/settings.png?v=ui-art-v2" alt="">设置</button>
   </div>
+  <nav class="course-links" aria-label="课程项目页面">
+      <a href="community.html"><img class="ui-icon" src="images/ui/home.png?v=ui-art-v2" alt="">游戏社区</a>
+      <a href="profile.html"><img class="ui-icon" src="images/ui/rank.png?v=ui-art-v2" alt="">个人中心</a>
+      <a href="login.html"><img class="ui-icon" src="images/ui/play.png?v=ui-art-v2" alt="">登录注册</a>
+      <a href="admin.html"><img class="ui-icon" src="images/ui/settings.png?v=ui-art-v2" alt="">管理后台</a>
+  </nav>
   <div class="home-caption">凑齐三张相同牌即可消除</div>
 </section>
 

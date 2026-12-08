@@ -11,6 +11,7 @@ const zhang_level_controller = require('../controllers/zhang_level_controller');
 const zhang_profile_controller = require('../controllers/zhang_profile_controller');
 const zhang_admin_controller = require('../controllers/zhang_admin_controller');
 const zhang_ai_controller = require('../controllers/zhang_ai_controller');
+const zhang_community_controller = require('../controllers/zhang_community_controller');
 const { zhang_async } = require('../services/zhang_response');
 const { zhang_require_auth, zhang_require_admin } = require('../middleware/zhang_auth_middleware');
 
@@ -22,6 +23,7 @@ zhang_router.get('/auth/me', zhang_require_auth, zhang_async(zhang_auth_controll
 zhang_router.get('/levels', zhang_async(zhang_level_controller.zhang_list));
 zhang_router.get('/levels/:zhang_id', zhang_async(zhang_level_controller.zhang_detail));
 zhang_router.get('/profile', zhang_require_auth, zhang_async(zhang_profile_controller.zhang_profile));
+zhang_router.get('/community', zhang_async(zhang_community_controller.zhang_list));
 zhang_router.post('/ai/advice', zhang_require_auth, zhang_async(zhang_ai_controller.zhang_advice));
 zhang_router.get('/admin/stats', zhang_require_admin, zhang_async(zhang_admin_controller.zhang_stats));
 zhang_router.get('/admin/:zhang_entity', zhang_require_admin, zhang_async(zhang_admin_controller.zhang_list));
