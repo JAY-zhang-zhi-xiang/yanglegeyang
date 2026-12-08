@@ -38,6 +38,8 @@
    npm run course:start
    ```
 
+   Windows 也可以双击根目录的 `start.bat`。
+
 5. 打开：
 
    - 游戏首页：[http://localhost:419/](http://localhost:419/)

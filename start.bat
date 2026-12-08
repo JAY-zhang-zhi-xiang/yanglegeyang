@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-title 羊了个羊 · 职业牌
+title 东小龙消消乐综合平台 · 课程版
 cd /d "%~dp0"
 
 where node >nul 2>nul
@@ -14,12 +14,13 @@ if errorlevel 1 (
 )
 
 echo ============================================
-echo    羊了个羊 · 职业牌
+echo    东小龙消消乐综合平台 · 课程版
 echo ============================================
-echo    网页端    http://localhost:8787/
-echo    管理后台  http://localhost:8787/admin/
+echo    游戏首页  http://localhost:419/
+echo    游戏社区  http://localhost:419/community.html
+echo    管理后台  http://localhost:419/admin.html
 echo --------------------------------------------
-echo    默认管理员  admin / admin123
+echo    默认管理员  admin / Admin123456
 echo    关闭本窗口即停止服务
 echo ============================================
 echo.
@@ -27,9 +28,9 @@ echo 正在启动服务...
 echo.
 
 rem 等服务起来后自动打开浏览器
-start "" cmd /c "timeout /t 2 >nul & start http://localhost:8787/admin/"
+start "" cmd /c "timeout /t 2 >nul & start http://localhost:419/"
 
-node --no-warnings server\index.js
+node backend\app.js
 
 echo.
 echo 服务已停止。
