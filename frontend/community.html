@@ -1,25 +1,23 @@
 <!doctype html>
-<!-- 姓名：张志翔 | 学号：24002060419 | 日期：2026-12-07 | 开发模型：GPT-5 Codex -->
+<!-- 姓名：张志翔 | 学号：24002060419 | 日期：2026-12-13 | 开发模型：GPT-5 Codex -->
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="东小龙消消乐游戏社区数据库页面">
   <title>游戏社区 - 东小龙消消乐</title>
-  <link rel="stylesheet" href="css/zhang_community.css?v=20261207-2">
+  <link rel="stylesheet" href="css/zhang_community.css?v=20261213-2">
 </head>
 <body>
   <main class="zhang_circle_shell">
     <header class="zhang_circle_hero">
-      <div class="zhang_phone_status" aria-hidden="true"><strong>14:03</strong><span>☁︎ ♪　8.70 KB/s　5G　▮▮▮　79%</span></div>
       <div class="zhang_circle_titlebar">
-        <a class="zhang_back_link" href="game.html" aria-label="返回游戏首页"><img src="images/community/zhang_back.svg" alt=""></a>
         <img class="zhang_circle_logo" src="images/cards/img01.jpg" alt="东小龙消消乐社区图标">
         <div class="zhang_circle_title_copy"><h1>羊了个羊</h1><p id="zhang_circle_summary">正在读取数据库…</p></div>
         <a class="zhang_join_button_class" href="login.html">加圈</a>
         <div class="zhang_circle_tools" aria-label="页面工具"><button type="button" aria-label="搜索"><img src="images/community/zhang_search.svg" alt=""></button><a href="profile.html" aria-label="个人主页"><img src="images/community/zhang_user.svg" alt=""></a><button class="zhang_more_button" type="button" aria-label="更多"><i></i><i></i><i></i></button></div>
       </div>
-      <div class="zhang_hero_actions"><a href="profile.html"><img src="images/community/zhang_shop.svg" alt="">官方商城</a><button type="button" data-zhang-open-tab="official"><img src="images/community/zhang_gift.svg" alt="">礼包<i></i></button></div>
+      <div class="zhang_hero_actions"><a href="album.html"><img src="images/community/zhang_shop.svg" alt="">官方商城</a></div>
     </header>
     <section class="zhang_circle_feed" aria-label="游戏社区动态">
       <nav class="zhang_feed_tabs" aria-label="动态分类">
@@ -36,9 +34,17 @@
       <div class="zhang_feed_panel_class" data-zhang-panel="official" hidden><p class="zhang_empty_state">正在读取官方公告…</p></div>
       <div class="zhang_feed_panel_class" data-zhang-panel="intro" hidden><p class="zhang_empty_state">正在读取游戏数据…</p></div>
     </section>
-    <a class="zhang_floating_sheep" href="game.html" aria-label="返回东小龙消消乐"><img src="images/cards/img01.jpg" alt=""></a>
-    <a class="zhang_benefit_banner" href="game.html"><span>打开「发现 &gt; 游戏」，并前往「游戏」看内容领福利</span><img src="images/community/zhang_arrow.svg" alt=""></a>
+    <dialog class="zhang_comment_dialog" id="zhang_comment_dialog" aria-labelledby="zhang_comment_title">
+      <div class="zhang_comment_dialog_head"><h2 id="zhang_comment_title">动态评论</h2><button type="button" data-zhang-close-comments aria-label="关闭">×</button></div>
+      <div class="zhang_comment_list" id="zhang_comment_list" aria-live="polite"></div>
+      <form class="zhang_comment_form" id="zhang_comment_form">
+        <label for="zhang_comment_input">写下你的评论</label>
+        <textarea id="zhang_comment_input" name="zhang_content" maxlength="500" rows="3" placeholder="友善交流，最多 500 字" required></textarea>
+        <p class="zhang_comment_login" id="zhang_comment_login" hidden>登录后即可发表评论。<a href="login.html">去登录</a></p>
+        <button type="submit" id="zhang_comment_submit">发表评论</button>
+      </form>
+    </dialog>
   </main>
-  <script src="js/zhang_community.js?v=20261207-2"></script>
+  <script src="js/zhang_community.js?v=20261213-3"></script>
 </body>
 </html>

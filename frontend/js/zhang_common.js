@@ -47,5 +47,16 @@
     escapeHtml: zhang_escape_html
   };
 
-  document.addEventListener('DOMContentLoaded', zhang_render_auth);
+  document.addEventListener('DOMContentLoaded', function () {
+    zhang_render_auth();
+    var zhang_links = document.querySelector('.zhang_nav_links');
+    if (!zhang_links || zhang_links.querySelector('[href="announcements.html"]')) return;
+    [['announcements.html', '公告'], ['album.html', '职业图鉴']].forEach(function (zhang_entry) {
+      var zhang_link = document.createElement('a');
+      zhang_link.className = 'zhang_nav_link';
+      zhang_link.href = zhang_entry[0];
+      zhang_link.textContent = zhang_entry[1];
+      zhang_links.appendChild(zhang_link);
+    });
+  });
 })();

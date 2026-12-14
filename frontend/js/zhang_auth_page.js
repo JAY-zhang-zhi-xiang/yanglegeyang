@@ -15,6 +15,20 @@
     zhang_target.classList.toggle('zhang_status_error', !!zhang_error);
   }
 
+  function zhang_login_return_target() {
+    var zhang_return_to = new URLSearchParams(window.location.search).get('returnTo');
+    if (!zhang_return_to) return 'profile.html';
+    try {
+      var zhang_target = new URL(zhang_return_to, window.location.origin);
+      if (zhang_target.origin === window.location.origin && zhang_target.pathname === '/community.html') {
+        return zhang_target.pathname + zhang_target.search + zhang_target.hash;
+      }
+    } catch (zhang_error) {
+      console.error('登录返回地址无效', zhang_error);
+    }
+    return 'profile.html';
+  }
+
   if (zhang_login_form) {
     zhang_login_form.addEventListener('submit', async function (zhang_event) {
       zhang_event.preventDefault();
@@ -29,7 +43,7 @@
         });
         localStorage.setItem(window.zhang_app.tokenKey, zhang_data.zhang_token);
         localStorage.setItem(window.zhang_app.userKey, JSON.stringify(zhang_data.zhang_user));
-        location.href = 'profile.html';
+        location.href = zhang_login_return_target();
       } catch (zhang_error) {
         zhang_set_status('zhang_login_status', zhang_error.message, true);
       }

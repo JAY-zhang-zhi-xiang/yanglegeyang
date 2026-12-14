@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- 张志翔 | 24002060419 | 2026-12-10 | GPT-6 -->
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>职业图鉴 - 东小龙消消乐</title><meta name="description" content="探索东小龙的职业形象，按名称和职业类别查找卡牌。"><link rel="stylesheet" href="css/zhang_common.css"><link rel="stylesheet" href="css/zhang_discover.css"></head>
+<body data-zhang-page="album">
+<a class="zhang_skip_link" href="#zhang_main">跳到主要内容</a>
+<header class="zhang_header"><nav class="zhang_nav zhang_discover_nav" aria-label="主导航"><a class="zhang_brand" href="game.html"><img src="images/ui/logo.png" alt="东小龙消消乐"></a><div class="zhang_nav_links"><a class="zhang_nav_link" href="game.html">开始游戏</a><a class="zhang_nav_link" href="community.html">社区</a><a class="zhang_nav_link" href="announcements.html">公告</a><a class="zhang_nav_link" href="album.html" aria-current="page">职业图鉴</a><a class="zhang_nav_link" href="profile.html">我的</a></div><div class="zhang_nav_actions" data-zhang-auth></div></nav></header>
+<main class="zhang_main zhang_container" id="zhang_main">
+  <section class="zhang_discover_hero"><div><p class="zhang_eyebrow">东小龙的职业世界</p><h1>同一个伙伴，不同的梦想</h1><p>从温柔的医疗师到勇敢的宇航员，认识每一位职业东小龙。点击卡牌，看看它的故事。</p><div class="zhang_discover_linkbar"><a href="profile.html">查看我的收藏 →</a><a href="game.html">开始挑战 →</a></div></div><div class="zhang_discover_stamp" aria-hidden="true"><span>东小龙</span><strong>职业图鉴</strong><span>发现更多可能</span></div></section>
+  <section aria-label="职业卡牌">
+    <div class="zhang_discover_panel"><form class="zhang_discover_search" id="zhang_search_form"><div class="zhang_field"><label for="zhang_keyword">查找职业</label><input class="zhang_input" type="search" id="zhang_keyword" name="q" maxlength="80" placeholder="输入职业名称或故事关键词"></div><div class="zhang_field"><label for="zhang_category">职业类别</label><select class="zhang_input" id="zhang_category" name="category"><option value="">全部职业</option></select></div><button class="zhang_button" type="submit">查找</button><button class="zhang_button zhang_button_secondary" type="reset">清除</button></form></div>
+    <p class="zhang_discover_status" id="zhang_content_status" role="status" aria-live="polite">正在翻开图鉴…</p>
+    <div class="zhang_album_grid" id="zhang_content_results" aria-busy="true"></div>
+    <nav class="zhang_discover_pager" id="zhang_content_pager" aria-label="图鉴分页" hidden><button class="zhang_button zhang_button_secondary" id="zhang_previous" type="button">上一页</button><span id="zhang_page_label"></span><button class="zhang_button zhang_button_secondary" id="zhang_next" type="button">下一页</button></nav>
+    <button class="zhang_button zhang_button_secondary" type="button" id="zhang_retry" hidden>重新加载</button>
+  </section>
+  <dialog class="zhang_dialog zhang_album_dialog" id="zhang_card_dialog" aria-labelledby="zhang_card_title"><div class="zhang_dialog_body"><img id="zhang_card_image" alt=""><h2 id="zhang_card_title"></h2><p id="zhang_card_description"></p><form method="dialog" class="zhang_dialog_actions"><button class="zhang_button zhang_button_secondary" autofocus>合上图鉴</button></form></div></dialog>
+</main>
+<footer class="zhang_footer"><div class="zhang_footer_inner"><span>东小龙消消乐 · 职业图鉴</span><span>张志翔 24002060419</span></div></footer>
+<script src="js/zhang_common.js"></script><script src="js/zhang_api.js"></script><script src="js/zhang_discover.js"></script>
+</body></html>

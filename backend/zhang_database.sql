@@ -10,6 +10,8 @@ USE zhang_dongloong_game;
 SET NAMES utf8mb4;
 
 SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS zhang_community_comments;
+DROP TABLE IF EXISTS zhang_community_likes;
 DROP TABLE IF EXISTS zhang_user_collections;
 DROP TABLE IF EXISTS zhang_plays;
 DROP TABLE IF EXISTS zhang_announcements;
@@ -108,14 +110,8 @@ VALUES
 INSERT INTO zhang_levels
   (zhang_name, zhang_summary, zhang_description, zhang_difficulty, zhang_types, zhang_per_type, zhang_layers, zhang_cols, zhang_rows, zhang_tension, zhang_cover_image, zhang_enabled, zhang_sort_order, zhang_created_at, zhang_updated_at)
 VALUES
-  ('轻松入门', '九张牌熟悉三消规则。', '从最简单的单层盘面开始，学习点击、槽位和三张消除规则。', 'easy', 3, 3, 1, 3, 3, 0.75, 'images/cards/img01.jpg', 1, 1, NOW(), NOW()),
-  ('农场叠牌', '两层盘面训练观察遮挡关系。', '上层牌会遮挡下层牌，需要规划可点击顺序。', 'easy', 6, 3, 2, 5, 5, 0.65, 'images/cards/img02.jpg', 1, 2, NOW(), NOW()),
-  ('职业初见', '更多职业牌加入盘面。', '图案种类增加，需要控制槽位中的不同图案数量。', 'normal', 8, 3, 3, 6, 6, 0.58, 'images/cards/img03.jpg', 1, 3, NOW(), NOW()),
-  ('错层迷阵', '半格错位形成复杂遮挡。', '观察四周覆盖关系，优先处理能释放更多下层牌的位置。', 'normal', 10, 3, 3, 7, 7, 0.52, 'images/cards/img04.jpg', 1, 4, NOW(), NOW()),
-  ('七格压力', '槽位管理成为通关关键。', '避免同时打开过多新图案，合理使用撤回和移出道具。', 'hard', 12, 3, 4, 7, 8, 0.45, 'images/cards/img05.jpg', 1, 5, NOW(), NOW()),
-  ('职业大会', '十二种职业进行两轮消除。', '较长流程考验记忆和节奏，需要保持可消除组合。', 'hard', 12, 6, 4, 7, 8, 0.40, 'images/cards/img06.jpg', 1, 6, NOW(), NOW()),
-  ('东小龙试炼', '五层叠牌的终局挑战。', '终局关卡拥有更多图案和更深层级，通关后可领取职业东小龙。', 'expert', 15, 6, 5, 7, 8, 0.35, 'images/cards/img07.jpg', 1, 7, NOW(), NOW()),
-  ('每日竞速', '固定盘面比拼最短时间。', '所有玩家挑战同一盘面，成绩进入每日排行榜。', 'expert', 18, 6, 5, 7, 8, 0.32, 'images/cards/img08.jpg', 1, 8, NOW(), NOW());
+  ('第 1 关 · 轻松入门', '九张牌熟悉三消规则。', '3 种图案共 9 张牌，使用单层 3×3 盘面熟悉点击、槽位和三张消除规则。', 'easy', 3, 3, 1, 3, 3, 1.00, 'images/cards/img01.jpg', 1, 1, NOW(), NOW()),
+  ('第 2 关 · 叠牌挑战', '五层九十张牌的终局挑战。', '15 种图案各 6 张，共 90 张牌；五层叠牌显著提高槽位压力，通关后领取东小龙奖励。', 'expert', 15, 6, 5, 7, 8, 0.25, 'images/cards/img07.jpg', 1, 2, NOW(), NOW());
 
 INSERT INTO zhang_cards
   (zhang_name, zhang_category, zhang_image, zhang_description, zhang_enabled, zhang_created_at, zhang_updated_at)
@@ -146,12 +142,12 @@ INSERT INTO zhang_plays
 VALUES
   (1, 1, 'win', 24000, 9, DATE_SUB(NOW(), INTERVAL 1 DAY)),
   (2, 2, 'win', 51000, 18, DATE_SUB(NOW(), INTERVAL 2 DAY)),
-  (3, 3, 'lose', 78000, 22, DATE_SUB(NOW(), INTERVAL 3 DAY)),
-  (4, 4, 'win', 109000, 30, DATE_SUB(NOW(), INTERVAL 4 DAY)),
+  (3, 2, 'lose', 78000, 22, DATE_SUB(NOW(), INTERVAL 3 DAY)),
+  (4, 2, 'win', 109000, 30, DATE_SUB(NOW(), INTERVAL 4 DAY)),
   (5, 1, 'win', 27000, 9, DATE_SUB(NOW(), INTERVAL 5 DAY)),
-  (6, 6, 'win', 246000, 72, DATE_SUB(NOW(), INTERVAL 6 DAY)),
+  (6, 2, 'win', 246000, 72, DATE_SUB(NOW(), INTERVAL 6 DAY)),
   (7, 2, 'lose', 63000, 17, DATE_SUB(NOW(), INTERVAL 7 DAY)),
-  (8, 7, 'win', 318000, 90, NOW());
+  (8, 2, 'win', 318000, 90, NOW());
 
 INSERT INTO zhang_user_collections
   (zhang_user_id, zhang_card_id, zhang_created_at)
@@ -189,21 +185,21 @@ SELECT zhang_seed.zhang_user_id, zhang_seed.zhang_level_id, zhang_seed.zhang_res
   zhang_seed.zhang_duration_ms, zhang_seed.zhang_steps, zhang_seed.zhang_created_at
 FROM (
   SELECT 1 AS zhang_user_id, 2 AS zhang_level_id, 'win' AS zhang_result, 55000 AS zhang_duration_ms, 18 AS zhang_steps, DATE_SUB(NOW(), INTERVAL 2 HOUR) AS zhang_created_at
-  UNION ALL SELECT 2, 3, 'win', 83000, 27, DATE_SUB(NOW(), INTERVAL 4 HOUR)
+  UNION ALL SELECT 2, 2, 'win', 83000, 27, DATE_SUB(NOW(), INTERVAL 4 HOUR)
   UNION ALL SELECT 3, 2, 'win', 58000, 19, DATE_SUB(NOW(), INTERVAL 6 HOUR)
-  UNION ALL SELECT 4, 5, 'lose', 148000, 41, DATE_SUB(NOW(), INTERVAL 8 HOUR)
+  UNION ALL SELECT 4, 2, 'lose', 148000, 41, DATE_SUB(NOW(), INTERVAL 8 HOUR)
   UNION ALL SELECT 5, 2, 'win', 61000, 20, DATE_SUB(NOW(), INTERVAL 10 HOUR)
-  UNION ALL SELECT 6, 7, 'win', 302000, 91, DATE_SUB(NOW(), INTERVAL 12 HOUR)
-  UNION ALL SELECT 7, 3, 'lose', 96000, 29, DATE_SUB(NOW(), INTERVAL 14 HOUR)
-  UNION ALL SELECT 8, 8, 'win', 265000, 78, DATE_SUB(NOW(), INTERVAL 16 HOUR)
-  UNION ALL SELECT 1, 3, 'lose', 74000, 24, DATE_SUB(NOW(), INTERVAL 18 HOUR)
-  UNION ALL SELECT 2, 4, 'win', 118000, 33, DATE_SUB(NOW(), INTERVAL 20 HOUR)
-  UNION ALL SELECT 3, 4, 'win', 126000, 35, DATE_SUB(NOW(), INTERVAL 22 HOUR)
-  UNION ALL SELECT 4, 6, 'win', 226000, 69, DATE_SUB(NOW(), INTERVAL 26 HOUR)
-  UNION ALL SELECT 5, 3, 'win', 89000, 27, DATE_SUB(NOW(), INTERVAL 30 HOUR)
-  UNION ALL SELECT 6, 8, 'lose', 337000, 98, DATE_SUB(NOW(), INTERVAL 34 HOUR)
-  UNION ALL SELECT 7, 4, 'win', 132000, 36, DATE_SUB(NOW(), INTERVAL 38 HOUR)
-  UNION ALL SELECT 8, 5, 'win', 154000, 44, DATE_SUB(NOW(), INTERVAL 42 HOUR)
+  UNION ALL SELECT 6, 2, 'win', 302000, 91, DATE_SUB(NOW(), INTERVAL 12 HOUR)
+  UNION ALL SELECT 7, 2, 'lose', 96000, 29, DATE_SUB(NOW(), INTERVAL 14 HOUR)
+  UNION ALL SELECT 8, 2, 'win', 265000, 78, DATE_SUB(NOW(), INTERVAL 16 HOUR)
+  UNION ALL SELECT 1, 2, 'lose', 74000, 24, DATE_SUB(NOW(), INTERVAL 18 HOUR)
+  UNION ALL SELECT 2, 2, 'win', 118000, 33, DATE_SUB(NOW(), INTERVAL 20 HOUR)
+  UNION ALL SELECT 3, 2, 'win', 126000, 35, DATE_SUB(NOW(), INTERVAL 22 HOUR)
+  UNION ALL SELECT 4, 2, 'win', 226000, 69, DATE_SUB(NOW(), INTERVAL 26 HOUR)
+  UNION ALL SELECT 5, 2, 'win', 89000, 27, DATE_SUB(NOW(), INTERVAL 30 HOUR)
+  UNION ALL SELECT 6, 2, 'lose', 337000, 98, DATE_SUB(NOW(), INTERVAL 34 HOUR)
+  UNION ALL SELECT 7, 2, 'win', 132000, 36, DATE_SUB(NOW(), INTERVAL 38 HOUR)
+  UNION ALL SELECT 8, 2, 'win', 154000, 44, DATE_SUB(NOW(), INTERVAL 42 HOUR)
 ) AS zhang_seed
 WHERE NOT EXISTS (
   SELECT 1 FROM zhang_plays zhang_existing
@@ -212,3 +208,54 @@ WHERE NOT EXISTS (
     AND zhang_existing.zhang_duration_ms = zhang_seed.zhang_duration_ms
     AND zhang_existing.zhang_steps = zhang_seed.zhang_steps
 );
+
+-- 2026-12-13：社区点赞与评论持久化（迁移，可重复执行）
+
+CREATE TABLE IF NOT EXISTS zhang_community_likes (
+  zhang_id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+  zhang_play_id BIGINT UNSIGNED NOT NULL,
+  zhang_user_id BIGINT UNSIGNED NOT NULL,
+  zhang_created_at DATETIME NOT NULL,
+  UNIQUE KEY zhang_uk_community_like (zhang_play_id, zhang_user_id),
+  CONSTRAINT zhang_fk_community_like_play FOREIGN KEY (zhang_play_id) REFERENCES zhang_plays(zhang_id) ON DELETE CASCADE,
+  CONSTRAINT zhang_fk_community_like_user FOREIGN KEY (zhang_user_id) REFERENCES zhang_users(zhang_id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS zhang_community_comments (
+  zhang_id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+  zhang_play_id BIGINT UNSIGNED NOT NULL,
+  zhang_user_id BIGINT UNSIGNED NOT NULL,
+  zhang_content VARCHAR(500) NOT NULL,
+  zhang_created_at DATETIME NOT NULL,
+  KEY zhang_idx_community_comment (zhang_play_id, zhang_created_at),
+  CONSTRAINT zhang_fk_community_comment_play FOREIGN KEY (zhang_play_id) REFERENCES zhang_plays(zhang_id) ON DELETE CASCADE,
+  CONSTRAINT zhang_fk_community_comment_user FOREIGN KEY (zhang_user_id) REFERENCES zhang_users(zhang_id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- 2026-12-13：恢复两关制（执行前备份：.codex-doc-report/database-backups/before-two-levels-20261213.sql）
+DELETE cc FROM zhang_community_comments cc
+JOIN zhang_plays p ON p.zhang_id = cc.zhang_play_id
+WHERE p.zhang_level_id > 2;
+DELETE cl FROM zhang_community_likes cl
+JOIN zhang_plays p ON p.zhang_id = cl.zhang_play_id
+WHERE p.zhang_level_id > 2;
+DELETE FROM zhang_plays WHERE zhang_level_id > 2;
+DELETE FROM zhang_levels WHERE zhang_id > 2;
+UPDATE zhang_levels SET
+  zhang_name = '第 1 关 · 轻松入门', zhang_summary = '九张牌熟悉三消规则。',
+  zhang_description = '3 种图案共 9 张牌，使用单层 3×3 盘面熟悉点击、槽位和三张消除规则。',
+  zhang_difficulty = 'easy', zhang_types = 3, zhang_per_type = 3, zhang_layers = 1,
+  zhang_cols = 3, zhang_rows = 3, zhang_tension = 1.00,
+  zhang_cover_image = 'images/cards/img01.jpg', zhang_enabled = 1, zhang_sort_order = 1, zhang_updated_at = NOW()
+WHERE zhang_id = 1;
+UPDATE zhang_levels SET
+  zhang_name = '第 2 关 · 叠牌挑战', zhang_summary = '五层九十张牌的终局挑战。',
+  zhang_description = '15 种图案各 6 张，共 90 张牌；五层叠牌显著提高槽位压力，通关后领取东小龙奖励。',
+  zhang_difficulty = 'expert', zhang_types = 15, zhang_per_type = 6, zhang_layers = 5,
+  zhang_cols = 7, zhang_rows = 8, zhang_tension = 0.25,
+  zhang_cover_image = 'images/cards/img07.jpg', zhang_enabled = 1, zhang_sort_order = 2, zhang_updated_at = NOW()
+WHERE zhang_id = 2;
+UPDATE zhang_users u SET
+  u.zhang_highest_level = COALESCE((SELECT MAX(p.zhang_level_id) FROM zhang_plays p WHERE p.zhang_user_id = u.zhang_id AND p.zhang_result = 'win'), 0),
+  u.zhang_total_wins = (SELECT COUNT(*) FROM zhang_plays p WHERE p.zhang_user_id = u.zhang_id AND p.zhang_result = 'win'),
+  u.zhang_updated_at = NOW();

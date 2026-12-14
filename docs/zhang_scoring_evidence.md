@@ -9,9 +9,9 @@
 
 ## 页面与视觉
 
-- 前台 8 页：`index.html`、`game.html`、`list.html`、`detail.html`、`login.html`、`register.html`、`profile.html`、`community.html`。
+- 当前 8 个前台功能页：`game.html`、`login.html`、`register.html`、`profile.html`、`community.html`、`announcements.html`、`announcement.html`、`album.html`。`index.html` 为跳转入口，不计数。独立关卡 `list.html` 与 `detail.html` 保持删除，旧地址跳转到游戏页。
 - 后台：`admin.html`，不计入前台 8 页。
-- 高精度还原页：`community.html`。报告应并列放置用户提供的游戏社区参考截图和当前实现截图，并说明使用真实游戏数据替代参考图中的消费记录和虚构互动数字。
+- 高精度还原页：`community.html`。报告应并列放置用户提供的游戏社区参考截图和当前实现截图。对局来自数据库，点赞与评论可登录操作并持久化；不预设虚构互动数字。
 - 页面全部设置 viewport；普通信息页包含页头、主体和页脚，游戏页与社区页采用全屏应用结构。
 - 本地图标：`frontend/images/community/` 中包含返回、搜索、用户、商城、礼包、点赞、评论、分享、箭头等 SVG，来源记录见同目录 README。
 
@@ -22,13 +22,12 @@
 | Canvas 游戏交互 | `frontend/game.html` | 点击牌面进行三消，Canvas 实时绘制盘面 |
 | 设置本地存储 | `frontend/game.html` | 设置变化时写入 localStorage，刷新后恢复 |
 | 收藏本地存储 | `frontend/game.html` | 通关选择奖励后保存职业收藏 |
-| 关卡搜索过滤 | `frontend/js/zhang_list.js` | 提交搜索表单后携带关键词请求接口 |
-| 难度筛选 | `frontend/js/zhang_list.js` | 选择难度并提交后请求筛选结果 |
-| 列表分页 | `frontend/js/zhang_list.js` | 点击页码加载对应数据库分页 |
-| 社区 Tab | `frontend/js/zhang_community.js` | 点击最热、最新、官方、游戏介绍切换数据库内容 |
+| 在线关卡加载 | `frontend/js/game-api.js` | 游戏启动时从课程后端读取 MySQL 关卡 |
+| 在线排行榜 | `frontend/js/game-api.js` | 打开排行榜弹层时读取真实通关成绩 |
+| 社区 Tab 与点赞 | `frontend/js/zhang_community.js` | 点击最热、最新、官方、游戏介绍切换数据库内容；登录玩家可点赞/取消点赞并立即显示数据库计数 |
+| 社区评论与分享 | `frontend/js/zhang_community.js` | 评论弹层读取和发布 MySQL 评论；分享调用系统面板或复制当前动态链接 |
 | 表单校验 | `frontend/login.html`、`register.html` | submit 前使用 HTML 约束和 JS 校验 |
 | 登录态保持 | `frontend/js/zhang_api.js`、`zhang_common.js` | Token 写入 localStorage，请求自动携带 |
-| URL 参数详情 | `frontend/js/zhang_detail.js` | 从 `location.search` 解析 id 并调用详情接口 |
 | AI 闯关建议 | `frontend/js/zhang_profile.js` | 登录后点击按钮，后端结合真实战绩调用模型 |
 
 ## 动画（不少于 3 项）
@@ -45,13 +44,13 @@
 ## 数据、接口和后台
 
 - 路径 A：Express + MySQL，服务端口 419。
-- 统一响应：`{ code, msg, data }`。
+- 课程接口响应为 `{ code, msg, data }`；为兼容原游戏客户端，`/api/game/*` 保留游戏协议的直接 JSON 结构。
 - 列表、详情、搜索、注册、登录、个人中心、社区、AI、后台统计与 CRUD 接口详见 `backend/zhang_interface.md`。
-- 详情页使用 `detail.html?id=1` 形式，并请求 `GET /api/levels/:id`。
+- 关卡数据接口仍供游戏、后台和接口考核使用；不再提供独立关卡列表与详情页面。
 - 后台管理 3 个实体：关卡、职业牌、公告；每个实体有列表、关键词搜索、分页、新增、编辑、删除。
 - 后台统计图读取 `GET /api/admin/stats` 的 MySQL 真实数据。
 - 管理接口统一经过 `zhang_require_admin`；未登录返回 401。
-- 数据库共有 6 张业务表，每张初始至少 8 条业务测试数据；社区扩展迁移将挑战记录增加到 24 条。
+- 数据库核心业务表有 6 张，初始化数据各不少于 8 条，社区扩展迁移将挑战记录增加到 24 条。互动迁移另加 2 张关系表；为避免伪造用户行为，点赞与评论表不预置记录，仅由登录玩家的实际操作产生。
 
 ## 登录、AI 与安全
 
@@ -74,13 +73,30 @@ npm test
 报告建议截图：
 
 1. 游戏首页与实际通关流程。
-2. 关卡列表搜索、分页及 `detail.html?id=1`。
+2. 游戏在线盘面、排行榜及旧关卡地址跳转；独立列表和详情页已删除，不再截图。
 3. 登录、注册、个人中心与 AI 建议结果。
 4. 社区参考图和实现图。
 5. 后台仪表盘、三个实体列表及任意一次新增/编辑。
 6. 浏览器 Network 中列表、详情、搜索、统计和 AI 接口响应。
 7. MySQL 六张表与测试数据。
-8. Git 提交记录和远程仓库首页。
+8. Git 提交记录；仅在核实公开仓库或公网地址后提供发布证明。
+
+## 2026-12-10 报告核查
+
+- 已补齐 8 个前台功能页，`index.html` 为跳转入口，后台另计。新增公告列表、URL 参数公告详情和职业图鉴，独立关卡页面保持删除。
+- 实时浏览器验证 390×844 与 1440×1000 布局，手机游戏无横向溢出，排行榜返回数据库成绩。
+- 六表记录数依次为用户 8、关卡 8、职业牌 8、公告 11、对局 24、收藏 8。
+- 真实 AI 建议接口返回 HTTP 200；新增内容接口后课程测试 51 项通过，覆盖公告搜索、分页、详情、草稿权限和图鉴筛选。
+- 报告使用学校原模板填写并保存真实截图。本地地址不是公网发布证明。
+
+## 新增页面的可复现验收
+
+1. 首页点击游戏公告，搜索“排行榜”，进入详情再返回，搜索词保持。
+2. 清除搜索并翻至第二页，确认记录与第一页不同；输入无匹配关键词显示空状态。
+3. 直接访问 `announcement.html?id=999999999`，显示不存在提示与返回列表入口。
+4. 图鉴选择“探索”，显示宇航员；点击大图，按 Escape 关闭并返回原按钮焦点。
+5. 1440×1000 与 390×844 查看三个新增页面；320×700 查看图鉴及首页六个入口，无横向溢出。
+6. 测试通过后台创建临时草稿/停用卡牌，确认公开接口不可读；发布/启用后可读，最后清理临时记录。
 
 ## 创新和扩展
 

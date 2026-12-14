@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 姓名：张志翔 | 学号：24002060419 | 时间：2026-12-07 | 大模型：GPT-5 Codex -->
+<!-- 姓名：张志翔 | 学号：24002060419 | 时间：2026-12-13 | 大模型：GPT-5 Codex -->
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -265,18 +265,59 @@
   .reward-card.selected::after { content: "已选"; background: #cf3f27; }
   #rewardConfirm:disabled { opacity: .48; filter: grayscale(.55); cursor: default; }
   @media (max-width: 390px) { .reward-grid { gap: 6px; } .reward-card { padding: 4px 4px 7px; } .reward-card strong { font-size: 10px; } }
+  /* 从桌面版合并的牌桌框体与图鉴样式，保留课程导航布局。 */
+  .topbar { position:fixed;top:max(6px,env(safe-area-inset-top));left:50%;right:auto;width:min(calc(100% - 12px),760px);max-width:760px;min-height:0;padding:0;display:block;transform:translateX(-50%);background:none;box-shadow:none;z-index:5;color:#5a3214 }
+  .topbar-inner { position:relative;width:100%;aspect-ratio:1469/137;min-height:42px }
+  .topbar-art { position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none }
+  .topbar .lv { position:absolute;left:4.4%;top:14.6%;width:16.5%;height:82.5%;min-width:0;display:flex;align-items:center;justify-content:center;gap:.08em;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:#fff7e0;font-size:max(11px,calc(var(--tb-h,72px)*.30));font-weight:900;line-height:1;text-shadow:0 2px 0 rgba(122,28,12,.55),0 0 6px rgba(255,220,150,.35);white-space:nowrap }
+  .topbar .lv b { color:#fff;font-size:1em }
+  .topbar .bar { position:absolute;left:22.6%;top:38.7%;width:37%;height:23.4%;border:0;border-radius:99px;background:none;box-shadow:none;overflow:hidden;display:flex;align-items:center }
+  .topbar .bar i { display:block;height:62%;width:0%;margin-left:.3%;border-radius:99px;background:linear-gradient(#ffd76f,#f6a11c);box-shadow:inset 0 1px rgba(255,255,255,.65),0 0 4px rgba(250,160,20,.35);transition:width .28s ease }
+  .topbar .left { position:absolute;left:56%;top:0;width:17%;height:100%;display:flex;align-items:center;justify-content:center;color:#7d4517;font-size:max(10px,calc(var(--tb-h,72px)*.21));font-weight:900;white-space:nowrap;text-shadow:0 1px rgba(255,245,210,.6) }
+  .topbar .left b { color:#6c3a10;font-size:1.15em }
+  .topbar .topbtn { position:absolute;top:20.4%;height:65.7%;width:auto;aspect-ratio:1;transform:translateX(-50%);padding:0;border:0;border-radius:50%;background:none;box-shadow:none }
+  .topbar .topbtn:active { transform:translateX(-50%) scale(.93);filter:brightness(.92) }
+  .dock button { position:relative;flex:1 1 30%;max-width:132px;min-width:0;min-height:0;height:auto;aspect-ratio:350/129;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:transparent;font-size:0;transform:none }
+  .dock button img { display:none }
+  #btnUndo { background:url('images/ui/frame-btn-undo.png?v=frame-v3') center/100% 100% no-repeat }
+  #btnOut { background:url('images/ui/frame-btn-out.png?v=frame-v3') center/100% 100% no-repeat }
+  #btnShuffle { background:url('images/ui/frame-btn-shuffle.png?v=frame-v3') center/100% 100% no-repeat }
+  .dock button:active { transform:translateY(2px) }
+  .dock button em { position:absolute;left:80.5%;top:53%;width:21%;height:auto;aspect-ratio:1;min-width:0;transform:translate(-50%,-50%);border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:max(10px,calc(var(--dock-h,50px)*.27));font-weight:900;line-height:1;color:#fff7cf;background:linear-gradient(#e2553c,#b62f20);box-shadow:inset 0 2px rgba(255,255,255,.35),0 1px 2px rgba(90,20,10,.35) }
+  #btnUndo em { background:linear-gradient(#a4bb54,#728c2c) }
+  .dock button.off { opacity:1;filter:saturate(.42) brightness(.97) }
+  #homeGallery .ui-icon { width:16px;height:16px }
+  #galleryClose { margin-top:4px;align-self:center;width:auto;min-width:168px;min-height:42px;padding:9px 32px;border:2px solid #8a4b27;border-radius:22px;background:linear-gradient(180deg,#fff8df,#f0d49a);color:#7a3d20;font-size:14px;font-weight:900;box-shadow:inset 0 2px rgba(255,255,255,.75),0 3px 0 #b98a4e }
+  .gallery-panel { width:min(94vw,820px);max-height:92vh;display:flex;flex-direction:column }
+  .gallery-count { margin-left:4px;font-size:10px;font-weight:800;color:#9a6a35 }
+  #gallerySummary { margin:0 0 6px;font-weight:700 }
+  .gallery-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 14px;overflow-y:auto;flex:1 1 auto;min-height:0;padding:2px 2px 4px }
+  .gallery-card { position:relative;min-width:0;padding:5px 5px 7px;border:2px solid #a86c39;border-radius:10px;background:#f5d69a;box-shadow:0 4px 0 #86502c;color:#5d2f1f }
+  .gallery-card img { display:block;width:100%;aspect-ratio:9/15;object-fit:cover;object-position:center top;border-radius:7px;background:#251f1d }
+  .gallery-card strong { display:block;margin-top:6px;font-size:12px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap }
+  .gallery-card .gallery-badge { position:absolute;top:10px;right:8px;padding:3px 6px;border-radius:10px;font-size:9px;font-weight:900;background:rgba(74,34,23,.82);color:#fff4cf }
+  .gallery-card.locked img { filter:grayscale(1) brightness(.42) contrast(.9) }
+  .gallery-card.locked strong { color:#8f6e4c }
+  .gallery-card.locked .gallery-badge { background:rgba(77,55,40,.72) }
+  .gallery-card.collected { border-color:#d8a24a }
+  @media(min-width:700px){.gallery-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.gallery-card strong{font-size:11px}}
+  @media(max-width:390px){.gallery-grid{gap:6px}.gallery-card{padding:4px 4px 6px}.gallery-card strong{font-size:10px}.gallery-card .gallery-badge{font-size:8px;padding:2px 5px}}
 </style>
 </head>
 <body>
 <canvas id="cv"></canvas>
+<audio id="bgm" src="audio/bgm-whistle.wav?v=bgm5" loop preload="auto"></audio>
 
-<div class="topbar">
-  <div class="lv">第 <b id="lvNum">1</b> 关</div>
-  <div class="bar"><i id="progBar"></i></div>
-  <div class="left">剩 <b id="leftNum">0</b></div>
-  <button id="btnPause" title="暂停" aria-label="暂停"><img class="ui-icon" src="images/ui/pause.png?v=ui-art-v2" alt=""></button>
-  <button id="btnRank" title="排行榜" aria-label="排行榜"><img class="ui-icon" src="images/ui/rank.png?v=ui-art-v2" alt=""></button>
-  <button id="btnSettings" title="设置" aria-label="设置"><img class="ui-icon" src="images/ui/settings.png?v=ui-art-v2" alt=""></button>
+<div class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <img class="topbar-art" src="images/ui/frame-top.png?v=frame-v4" alt="">
+    <div class="lv">第 <b id="lvNum">1</b> 关</div>
+    <div class="bar"><i id="progBar"></i></div>
+    <div class="left">剩 <b id="leftNum">0</b></div>
+    <button class="topbtn" id="btnPause" style="left:72.9%" title="暂停" aria-label="暂停"></button>
+    <button class="topbtn" id="btnRank" style="left:80.1%" title="排行榜" aria-label="排行榜"></button>
+    <button class="topbtn" id="btnSettings" style="left:87.9%" title="设置" aria-label="设置"></button>
+  </div>
 </div>
 
 <div class="announce hidden" id="announce">
@@ -296,10 +337,13 @@
     <button class="primary-action" id="btnStart"><img class="ui-icon" src="images/ui/play.png?v=ui-art-v2" alt="">开始游戏</button>
   <div class="home-links">
       <button id="homeRank"><img class="ui-icon" src="images/ui/rank.png?v=ui-art-v2" alt="">排行榜</button>
+      <button id="homeGallery"><img class="ui-icon" src="images/ui/gallery.png?v=gallery-v4" alt="">收集图鉴<span id="galleryCount" class="gallery-count">0/18</span></button>
       <button id="homeSettings"><img class="ui-icon" src="images/ui/settings.png?v=ui-art-v2" alt="">设置</button>
   </div>
   <nav class="course-links" aria-label="课程项目页面">
       <a href="community.html"><img class="ui-icon" src="images/ui/home.png?v=ui-art-v2" alt="">游戏社区</a>
+      <a href="announcements.html">游戏公告</a>
+      <a href="album.html">职业图鉴</a>
       <a href="profile.html"><img class="ui-icon" src="images/ui/rank.png?v=ui-art-v2" alt="">个人中心</a>
       <a href="login.html"><img class="ui-icon" src="images/ui/play.png?v=ui-art-v2" alt="">登录注册</a>
       <a href="admin.html"><img class="ui-icon" src="images/ui/settings.png?v=ui-art-v2" alt="">管理后台</a>
@@ -328,6 +372,16 @@
   </div>
 </div>
 
+<div class="overlay hidden" id="galleryOverlay">
+  <div class="panel reward-panel gallery-panel">
+    <div class="reward-kicker">收集图鉴</div>
+    <h2>东小龙职业卡</h2>
+    <p id="gallerySummary">已收集 0 / 18</p>
+    <div class="gallery-grid" id="galleryGrid" role="list"></div>
+    <button class="sub" id="galleryClose">关闭</button>
+  </div>
+</div>
+
 <div class="overlay hidden" id="pauseOverlay">
   <div class="panel panel-art">
     <img class="state-art" src="images/ui/mascot-pause.png?v=ui-art-v2" alt="休息中的东小龙">
@@ -345,6 +399,9 @@
     <div class="setting-list">
       <label class="setting-row">游戏音效
         <span class="toggle"><input id="soundToggle" type="checkbox" checked aria-label="游戏音效"><span></span></span>
+      </label>
+      <label class="setting-row">背景音乐
+        <span class="toggle"><input id="musicToggle" type="checkbox" checked aria-label="背景音乐"><span></span></span>
       </label>
       <label class="setting-row">减少动画
         <span class="toggle"><input id="motionToggle" type="checkbox" aria-label="减少动画"><span></span></span>
@@ -417,6 +474,7 @@ window.addEventListener('unhandledrejection', function (event) {
   var W = 0, H = 0, TOP = 74, DOCK = 124, SLOT_H = 82;
   var boardCx = 0, boardCy = 0, pileY = 0, outY = 0, card = 48;
   var slotSize = 40, slotY = 0, slotGap = 4;
+  var trayX = 0, trayY = 0, trayW = 0, trayH = 0;
   var curCols = 7, curRows = 8;
 
   function resize() {
@@ -424,6 +482,15 @@ window.addEventListener('unhandledrejection', function (event) {
     cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     var announceEl = document.getElementById('announce');
+    var tbInner = document.querySelector('.topbar-inner');
+    if (tbInner) {
+      var tbRect = tbInner.getBoundingClientRect();
+      if (tbRect.height > 4) {
+        TOP = Math.ceil(tbRect.bottom) + 6;
+        document.getElementById('topbar').style.setProperty('--tb-h', tbRect.height.toFixed(1) + 'px');
+        if (announceEl) announceEl.style.top = Math.ceil(tbRect.bottom + 4) + 'px';
+      }
+    }
     var safeTop = TOP;
     if (announceEl && !announceEl.classList.contains('hidden')) {
       safeTop = Math.max(safeTop, Math.ceil(announceEl.getBoundingClientRect().bottom) + 8);
@@ -448,10 +515,15 @@ window.addEventListener('unhandledrejection', function (event) {
     card = Math.max(22, Math.min(boardW / spanX, boardH / spanY));
     boardCx = W / 2 - (minX + maxX) * card / 2;
     boardCy = boardTop + boardH / 2 - (minY + maxY) * card / 2;
-    slotSize = Math.max(26, Math.min((W - 40) / SLOT_CAP - 5, card * 0.94));
-    slotGap = slotSize * 0.10;
+    var trayScale = Math.min(Math.min(W - 16, 680) / 1479, 92 / 222);
+    slotSize = Math.max(24, 158 * trayScale * 0.9);
+    slotGap = Math.max(4, 185.5 * trayScale - slotSize);
     slotY = H - DOCK - SLOT_H / 2 + 4;
-    var trayTop = slotY - slotSize / 2 - 7;
+    trayW = 1479 * trayScale; trayH = 222 * trayScale;
+    trayX = W / 2 - trayW / 2;
+    trayY = slotY - 104.5 * trayScale;
+    document.documentElement.style.setProperty('--dock-h', (Math.min(132, (W - 28) / 3 - 7) * 129 / 350).toFixed(1) + 'px');
+    var trayTop = trayY;
     var naturalPileY = boardBottom + card * 0.78;
     pileY = Math.min(naturalPileY, trayTop - card * 0.45 - 10);
     outY = trayTop - card * 0.5 - 10;
@@ -479,6 +551,24 @@ window.addEventListener('unhandledrejection', function (event) {
     }
     return Promise.all(jobs);
   }
+
+  var BG_IMAGES = {};
+  (function () {
+    var zhang_sources = {
+      homeMobile: 'images/bg/home-mobile.jpg?v=bg-v3',
+      homeDesktop: 'images/bg/home-desktop.jpg?v=bg-v3',
+      levelMobile: 'images/bg/level-mobile.jpg?v=bg-v3',
+      levelDesktop: 'images/bg/level-desktop.jpg?v=bg-v3'
+    };
+    Object.keys(zhang_sources).forEach(function (zhang_key) {
+      var zhang_image = new Image();
+      zhang_image.src = zhang_sources[zhang_key];
+      BG_IMAGES[zhang_key] = zhang_image;
+    });
+  })();
+
+  var trayImg = new Image();
+  trayImg.src = 'images/ui/frame-tray-fence.png?v=fence-v3';
 
   function roundRect(c, x, y, w, h, r) {
     c.beginPath();
@@ -555,16 +645,18 @@ window.addEventListener('unhandledrejection', function (event) {
     config: {},
     lastReport: null,
     announceDismissed: false,
-    settings: { sound: true, reducedMotion: false }
+    settings: { sound: true, music: true, reducedMotion: false }
   };
 
   function loadSettings() {
     try {
       var saved = JSON.parse(localStorage.getItem('sheep-ui-settings') || '{}');
       if (typeof saved.sound === 'boolean') S.settings.sound = saved.sound;
+      if (typeof saved.music === 'boolean') S.settings.music = saved.music;
       if (typeof saved.reducedMotion === 'boolean') S.settings.reducedMotion = saved.reducedMotion;
     } catch (e) {}
     document.getElementById('soundToggle').checked = S.settings.sound;
+    document.getElementById('musicToggle').checked = S.settings.music;
     document.getElementById('motionToggle').checked = S.settings.reducedMotion;
     document.body.classList.toggle('reduced-motion', S.settings.reducedMotion);
   }
@@ -574,10 +666,32 @@ window.addEventListener('unhandledrejection', function (event) {
     document.body.classList.toggle('reduced-motion', S.settings.reducedMotion);
   }
 
+  var bgm = document.getElementById('bgm');
+  var bgmUnlocked = false;
+  if (bgm) bgm.volume = 0.5;
+  function bgmWanted() { return !!(bgm && S.settings && S.settings.music); }
+  function unlockBgm() {
+    if (!bgmWanted() || !bgm || !bgm.paused) return;
+    bgm.play().then(function () {
+      bgmUnlocked = true;
+      ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach(function (eventName) {
+        document.removeEventListener(eventName, unlockBgm, true);
+      });
+    }).catch(function () {});
+  }
+  ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach(function (eventName) {
+    document.addEventListener(eventName, unlockBgm, true);
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && bgm) bgm.pause();
+    else if (bgmUnlocked && bgmWanted()) bgm.play().catch(function () {});
+  });
+
   function showHome() {
     S.status = 'home';
     document.body.dataset.view = 'home';
     document.getElementById('homeScreen').hidden = false;
+    updateGalleryCount();
   }
 
   var settingsReturnToGame = false;
@@ -768,6 +882,55 @@ window.addEventListener('unhandledrejection', function (event) {
     toast('已领取：' + selectedReward.name);
     S.levelIndex = 0;
     showHome();
+  }
+
+  function readCollection() {
+    try {
+      var zhang_collection = JSON.parse(localStorage.getItem('dong-loong-collection') || '[]');
+      return Array.isArray(zhang_collection) ? zhang_collection : [];
+    } catch (zhang_error) { return []; }
+  }
+
+  function updateGalleryCount() {
+    var zhang_badge = document.getElementById('galleryCount');
+    if (!zhang_badge) return;
+    var zhang_owned = {};
+    readCollection().forEach(function (zhang_item) {
+      if (zhang_item && zhang_item.file) zhang_owned[zhang_item.file] = true;
+    });
+    zhang_badge.textContent = Object.keys(zhang_owned).length + '/' + REWARDS.length;
+  }
+
+  function openGallery() {
+    var zhang_owned = {};
+    readCollection().forEach(function (zhang_item) {
+      if (zhang_item && zhang_item.file) zhang_owned[zhang_item.file] = zhang_item;
+    });
+    var zhang_grid = document.getElementById('galleryGrid');
+    zhang_grid.innerHTML = '';
+    var zhang_count = 0;
+    REWARDS.forEach(function (zhang_reward) {
+      var zhang_collected = !!zhang_owned[zhang_reward.file];
+      if (zhang_collected) zhang_count++;
+      var zhang_card = document.createElement('div');
+      zhang_card.className = 'gallery-card ' + (zhang_collected ? 'collected' : 'locked');
+      zhang_card.setAttribute('role', 'listitem');
+      var zhang_img = document.createElement('img');
+      zhang_img.src = 'images/rewards/thumbs/' + zhang_reward.file.replace(/\.(png|jpe?g)$/i, '.jpg') + '?v=thumb1';
+      zhang_img.alt = zhang_reward.name;
+      zhang_img.loading = 'lazy';
+      var zhang_name = document.createElement('strong');
+      zhang_name.textContent = zhang_reward.name;
+      var zhang_badge = document.createElement('span');
+      zhang_badge.className = 'gallery-badge';
+      zhang_badge.textContent = zhang_collected ? '已收集' : '未收集';
+      zhang_card.appendChild(zhang_img);
+      zhang_card.appendChild(zhang_name);
+      zhang_card.appendChild(zhang_badge);
+      zhang_grid.appendChild(zhang_card);
+    });
+    document.getElementById('gallerySummary').textContent = '已收集 ' + zhang_count + ' / ' + REWARDS.length + ' · 通关第 2 关随机三选一';
+    document.getElementById('galleryOverlay').classList.remove('hidden');
   }
 
   /* ================= 槽位 ================= */
@@ -996,6 +1159,20 @@ window.addEventListener('unhandledrejection', function (event) {
 
   /* ================= 绘制 ================= */
   function drawBg() {
+    var zhang_home = S.status === 'home';
+    var zhang_wide = W > H;
+    var zhang_background = BG_IMAGES[zhang_home ? (zhang_wide ? 'homeDesktop' : 'homeMobile') : (zhang_wide ? 'levelDesktop' : 'levelMobile')];
+    if (zhang_background && zhang_background.complete && zhang_background.naturalWidth) {
+      var zhang_scale = Math.max(W / zhang_background.naturalWidth, H / zhang_background.naturalHeight);
+      var zhang_bg_width = zhang_background.naturalWidth * zhang_scale;
+      var zhang_bg_height = zhang_background.naturalHeight * zhang_scale;
+      ctx.drawImage(zhang_background, (W - zhang_bg_width) / 2, (H - zhang_bg_height) / 2, zhang_bg_width, zhang_bg_height);
+      return;
+    }
+    drawSceneFallback();
+  }
+
+  function drawSceneFallback() {
     var g = ctx.createLinearGradient(0, 0, 0, H);
     g.addColorStop(0, '#bfe6ff'); g.addColorStop(0.58, '#eefaff'); g.addColorStop(1, '#f8fff0');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
@@ -1100,18 +1277,21 @@ window.addEventListener('unhandledrejection', function (event) {
   function drawSlotArea(now) {
     var totalW = SLOT_CAP * slotSize + (SLOT_CAP - 1) * slotGap;
     var x0 = W / 2 - totalW / 2, y0 = slotY - slotSize / 2;
-    roundRect(ctx, x0 - 9, y0 - 7, totalW + 18, slotSize + 18, 12);
-    var wood = ctx.createLinearGradient(x0, y0 - 8, x0, y0 + slotSize + 12);
-    wood.addColorStop(0, '#f8d292'); wood.addColorStop(.5, '#d99a4b'); wood.addColorStop(1, '#bd7632');
-    ctx.fillStyle = wood; ctx.fill(); ctx.strokeStyle = '#75451e'; ctx.lineWidth = 2.5; ctx.stroke();
-    ctx.strokeStyle = 'rgba(255,244,203,.8)'; ctx.lineWidth = 1; roundRect(ctx, x0 - 5, y0 - 3, totalW + 10, slotSize + 10, 8); ctx.stroke();
-
-    for (var i = 0; i < SLOT_CAP; i++) {
-      roundRect(ctx, slotSlotX(i) - slotSize / 2, y0, slotSize, slotSize, slotSize * 0.2);
-      ctx.fillStyle = '#95602c'; ctx.fill();
-      roundRect(ctx, slotSlotX(i) - slotSize / 2 + 2, y0 + 2, slotSize - 4, slotSize - 4, slotSize * 0.16);
-      ctx.fillStyle = '#e8c181'; ctx.fill();
-      ctx.strokeStyle = 'rgba(255,239,195,.46)'; ctx.lineWidth = 1; ctx.stroke();
+    if (trayImg.complete && trayImg.naturalWidth) {
+      ctx.drawImage(trayImg, trayX, trayY, trayW, trayH);
+    } else {
+      roundRect(ctx, x0 - 9, y0 - 7, totalW + 18, slotSize + 18, 12);
+      var wood = ctx.createLinearGradient(x0, y0 - 8, x0, y0 + slotSize + 12);
+      wood.addColorStop(0, '#f8d292'); wood.addColorStop(.5, '#d99a4b'); wood.addColorStop(1, '#bd7632');
+      ctx.fillStyle = wood; ctx.fill(); ctx.strokeStyle = '#75451e'; ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,244,203,.8)'; ctx.lineWidth = 1; roundRect(ctx, x0 - 5, y0 - 3, totalW + 10, slotSize + 10, 8); ctx.stroke();
+      for (var i = 0; i < SLOT_CAP; i++) {
+        roundRect(ctx, slotSlotX(i) - slotSize / 2, y0, slotSize, slotSize, slotSize * 0.2);
+        ctx.fillStyle = '#95602c'; ctx.fill();
+        roundRect(ctx, slotSlotX(i) - slotSize / 2 + 2, y0 + 2, slotSize - 4, slotSize - 4, slotSize * 0.16);
+        ctx.fillStyle = '#e8c181'; ctx.fill();
+        ctx.strokeStyle = 'rgba(255,239,195,.46)'; ctx.lineWidth = 1; ctx.stroke();
+      }
     }
     var shown = Math.min(S.slot.length, SLOT_CAP);
     for (var k = 0; k < shown; k++) {
@@ -1242,12 +1422,22 @@ window.addEventListener('unhandledrejection', function (event) {
   };
   document.getElementById('btnRank').onclick = openRank;
   document.getElementById('homeRank').onclick = openRank;
+  document.getElementById('homeGallery').onclick = openGallery;
+  document.getElementById('galleryClose').onclick = function () {
+    document.getElementById('galleryOverlay').classList.add('hidden');
+  };
   document.getElementById('homeSettings').onclick = openSettings;
   document.getElementById('btnSettings').onclick = openSettings;
   document.getElementById('settingsClose').onclick = closeSettings;
   document.getElementById('soundToggle').onchange = function (e) {
     S.settings.sound = e.target.checked;
     saveSettings();
+  };
+  document.getElementById('musicToggle').onchange = function (e) {
+    S.settings.music = e.target.checked;
+    saveSettings();
+    if (S.settings.music) unlockBgm();
+    else if (bgm) bgm.pause();
   };
   document.getElementById('motionToggle').onchange = function (e) {
     S.settings.reducedMotion = e.target.checked;
@@ -1290,10 +1480,7 @@ window.addEventListener('unhandledrejection', function (event) {
     if (!v) return;
     API.setNickname(v);
     if (S.online) {
-      fetch((API.base || '') + '/api/game/nickname', {
-        method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ device: API.device(), nickname: v })
-      }).catch(function () {});
+      API.saveNickname(v).catch(function () {});
     }
     toast('昵称已保存');
     openRank();
@@ -1321,6 +1508,7 @@ window.addEventListener('unhandledrejection', function (event) {
     startLevel(0);
     showHome();
     requestAnimationFrame(frame);
+    setTimeout(unlockBgm, 700);
   });
 
   window.__sheep = {

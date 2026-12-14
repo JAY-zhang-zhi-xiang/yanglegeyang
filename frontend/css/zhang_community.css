@@ -83,11 +83,209 @@ button{cursor:pointer}
 .zhang_floating_sheep img{width:100%;height:100%;border-radius:50%;object-fit:cover}
 .zhang_benefit_banner{position:fixed;z-index:11;right:max(calc((100vw - 630px)/2 + 20px),20px);bottom:23px;left:max(calc((100vw - 630px)/2 + 20px),20px);display:flex;align-items:center;justify-content:space-between;min-height:76px;padding:15px 24px;border-radius:12px;background:rgba(255,255,255,.96);color:#151515;font-size:18px;font-weight:700;line-height:1.45;text-decoration:none;box-shadow:0 8px 28px rgba(0,0,0,.13);backdrop-filter:blur(10px)}
 .zhang_benefit_banner>img{width:28px;height:28px;margin-left:12px}
+@media(min-width:900px){
+  body{padding:24px;background:radial-gradient(circle at 15% 15%,rgba(255,255,255,.06),transparent 26%),#314526}
+  .zhang_circle_shell{width:min(1180px,calc(100vw - 48px));min-height:calc(100vh - 48px);display:grid;grid-template-columns:360px minmax(0,1fr);align-items:start;border-radius:28px;overflow:visible}
+  .zhang_circle_hero{position:sticky;top:24px;height:calc(100vh - 48px);padding:34px 28px;border-radius:28px 0 0 28px}
+  .zhang_phone_status{display:none}.zhang_circle_titlebar{height:auto;flex-wrap:wrap;align-content:flex-start}.zhang_back_link{position:absolute;left:18px;top:18px}.zhang_circle_logo{width:74px;height:74px;margin-left:16px}.zhang_circle_title_copy{flex:1}.zhang_circle_title_copy h1{font-size:27px}.zhang_circle_title_copy p{font-size:14px}.zhang_join_button_class{width:100%;margin-top:12px}.zhang_circle_tools{width:100%;justify-content:center;margin:4px 0 0}.zhang_hero_actions{grid-template-columns:1fr;margin-top:26px}.zhang_hero_actions button,.zhang_hero_actions>a{height:62px}.zhang_hero_actions i{right:90px}
+  .zhang_circle_feed{min-height:calc(100vh - 48px);padding-bottom:32px;border-radius:28px;background:#fff}.zhang_feed_tabs{top:24px;border-radius:28px 28px 0 0}.zhang_community_post{padding-right:38px;padding-left:38px}.zhang_post_copy{font-size:23px}.zhang_record_visual{padding:20px}.zhang_receipt_board{max-width:720px}.zhang_floating_sheep{position:absolute;right:auto;bottom:32px;left:145px}.zhang_benefit_banner{display:none}
+}
 @media(max-width:500px){
-  .zhang_circle_hero{height:225px;padding:14px 15px 0}.zhang_phone_status{padding:0 3px}.zhang_circle_titlebar{height:80px;gap:8px}.zhang_circle_logo{width:45px;height:45px}.zhang_circle_title_copy h1{font-size:20px}.zhang_circle_title_copy p{font-size:13px}.zhang_join_button_class{min-width:62px;height:40px}.zhang_circle_tools{gap:6px}.zhang_circle_tools button{width:25px}.zhang_hero_actions button,.zhang_hero_actions>a{height:52px}.zhang_hero_actions i{right:58px}
-  .zhang_feed_tabs{height:82px;padding:0 14px 0 19px}.zhang_tab_list{gap:21px}.zhang_circle_tab{font-size:18px}.zhang_circle_tab.zhang_is_active::after{bottom:12px}.zhang_publish_button{min-width:88px;height:42px;font-size:17px}
-  .zhang_community_post{padding:20px 18px 27px}.zhang_post_copy{font-size:21px}.zhang_post_author h2{font-size:20px}.zhang_post_author>img{width:54px;height:54px}.zhang_receipt_board{gap:8px;padding-right:3px;padding-left:3px}.zhang_receipt_row{grid-template-columns:28px minmax(0,1fr) 34px;gap:5px;height:42px}.zhang_receipt_row img{width:26px;height:26px}.zhang_receipt_row strong{font-size:9px}.zhang_receipt_row small{font-size:7px}.zhang_receipt_row b{font-size:9px}.zhang_benefit_banner{font-size:16px}
+  .zhang_circle_shell{width:100%}.zhang_circle_hero{height:225px;padding:14px 15px 0}.zhang_phone_status{padding:0 3px}.zhang_phone_status span{max-width:58%;overflow:hidden}.zhang_circle_titlebar{height:80px;gap:7px}.zhang_circle_logo{width:43px;height:43px}.zhang_circle_title_copy h1{font-size:19px}.zhang_circle_title_copy p{font-size:12px}.zhang_join_button_class{min-width:56px;height:38px;font-size:16px}.zhang_circle_tools{gap:3px}.zhang_circle_tools button,.zhang_circle_tools>a{width:24px}.zhang_more_button{display:none!important}.zhang_hero_actions{gap:8px;overflow:hidden}.zhang_hero_actions button,.zhang_hero_actions>a{min-width:0;height:52px;font-size:16px}.zhang_hero_actions i{right:48px}
+  .zhang_feed_tabs{height:82px;justify-content:flex-start;gap:8px;padding:0 12px}.zhang_tab_list{min-width:0;flex:1;gap:16px;overflow-x:auto;scrollbar-width:none}.zhang_tab_list::-webkit-scrollbar{display:none}.zhang_circle_tab{font-size:16px}.zhang_circle_tab.zhang_is_active::after{bottom:12px}.zhang_publish_button{flex:0 0 42px;min-width:42px;width:42px;height:42px;overflow:hidden;font-size:0}.zhang_publish_button b{font-size:28px}
+  .zhang_community_post{padding:20px 18px 27px}.zhang_post_copy{font-size:20px;overflow-wrap:anywhere}.zhang_post_author h2{font-size:20px}.zhang_post_author>img{width:52px;height:52px}.zhang_follow_button{width:66px}.zhang_receipt_board{gap:8px;padding-right:3px;padding-left:3px}.zhang_receipt_row{grid-template-columns:28px minmax(0,1fr) 34px;gap:5px;height:42px}.zhang_receipt_row img{width:26px;height:26px}.zhang_receipt_row strong{font-size:9px}.zhang_receipt_row small{font-size:7px}.zhang_receipt_row b{font-size:9px}.zhang_benefit_banner{right:12px;left:12px;padding:13px 16px;font-size:15px}
 }
 @media(max-width:390px){.zhang_tab_list{gap:15px}.zhang_circle_tab{font-size:16px}.zhang_publish_button{min-width:76px}.zhang_circle_tools button:nth-child(2){display:none}.zhang_post_copy{font-size:19px}.zhang_featured_comment{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
+/* 张志翔 24002060419 | 2026-12-13 | GPT-5 Codex
+   社区互动控件：保留参考图的线性灰色 iconfont 图标和三等分操作栏。 */
+.zhang_post_metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:8px;padding-top:5px}
+.zhang_post_metrics button{display:flex;min-width:0;min-height:42px;align-items:center;justify-content:center;gap:7px;padding:4px 2px;border-radius:8px;color:#858585;transition:color .15s ease,background-color .15s ease}
+.zhang_post_metrics button:hover,.zhang_post_metrics button:focus-visible{background:#232323;color:#e7e7e7;outline:none}
+.zhang_post_metrics button:focus-visible{box-shadow:0 0 0 2px #a9c58a}
+.zhang_post_metrics button:disabled{opacity:.58;cursor:wait}
+.zhang_post_metrics img{display:block;width:26px;height:26px;object-fit:contain;opacity:.9}
+.zhang_post_metrics button span,.zhang_post_metrics button b{font-size:14px;font-weight:400;white-space:nowrap}
+.zhang_post_metrics .zhang_metric_like.zhang_is_liked{color:#d5a800}
+.zhang_post_metrics .zhang_metric_like.zhang_is_liked img{filter:brightness(0) saturate(100%) invert(73%) sepia(87%) saturate(690%) hue-rotate(3deg) brightness(89%) contrast(90%)}
+.zhang_comment_dialog{width:min(540px,calc(100vw - 28px));max-height:min(78vh,720px);padding:0;overflow:hidden;border:1px solid #3a3a3a;border-radius:18px;background:#1b1b1b;color:#eee;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+.zhang_comment_dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(2px)}
+.zhang_comment_dialog_head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid #363636}
+.zhang_comment_dialog_head h2{margin:0;font-size:18px}
+.zhang_comment_dialog_head button{width:34px;height:34px;border:0;border-radius:50%;background:#2a2a2a;color:#ddd;font-size:24px;line-height:1}
+.zhang_comment_list{max-height:42vh;overflow:auto;padding:5px 20px}
+.zhang_comment_empty{padding:24px 0;color:#929292;text-align:center;font-size:14px}
+.zhang_comment_item{display:flex;gap:11px;padding:15px 0;border-bottom:1px solid #303030}
+.zhang_comment_item>img{width:38px;height:38px;flex:0 0 auto;border-radius:50%;object-fit:cover;background:#343434}
+.zhang_comment_item>div{min-width:0;flex:1}
+.zhang_comment_item strong{font-size:14px}
+.zhang_comment_item time{margin-left:9px;color:#777;font-size:11px}
+.zhang_comment_item p{margin:7px 0 0;overflow-wrap:anywhere;color:#d1d1d1;font-size:14px;line-height:1.6;white-space:pre-wrap}
+.zhang_comment_form{display:grid;gap:10px;padding:15px 20px 20px;border-top:1px solid #303030}
+.zhang_comment_form[hidden],.zhang_comment_login[hidden]{display:none}
+.zhang_comment_form label{color:#bbb;font-size:13px}
+.zhang_comment_form textarea{width:100%;resize:vertical;padding:11px 12px;border:1px solid #424242;border-radius:10px;background:#242424;color:#f1f1f1;font:inherit;font-size:14px;line-height:1.5}
+.zhang_comment_form textarea:focus{outline:2px solid #7f9b62;outline-offset:1px}
+.zhang_comment_form button[type=submit]{justify-self:end;min-width:108px;height:38px;padding:0 15px;border:0;border-radius:20px;background:#536342;color:#fff;font-weight:700}
+.zhang_comment_form button:disabled{opacity:.6;cursor:wait}
+.zhang_comment_login{margin:0;color:#aaa;font-size:14px}
+.zhang_comment_login a{margin-left:6px;color:#d5a800}
+@media(max-width:520px){.zhang_post_metrics{gap:2px}.zhang_post_metrics button{gap:4px}.zhang_post_metrics img{width:22px;height:22px}.zhang_post_metrics button span,.zhang_post_metrics button b{font-size:12px}.zhang_comment_dialog{border-radius:16px}.zhang_comment_list{max-height:40vh;padding-right:16px;padding-left:16px}.zhang_comment_form{padding-right:16px;padding-left:16px}}
+
+
+/* 张志翔 24002060419 2026-12-10 GPT-6：公告和图鉴入口 */
+.zhang_discover_shortcuts{display:flex;gap:20px;padding:12px 28px;border-bottom:1px solid #eee;font-size:14px;color:#536b39}.zhang_discover_shortcuts a:hover,.zhang_notice_read:hover{text-decoration:underline}.zhang_notice_read{display:inline-block;margin-top:14px;color:#536b39;font-weight:700}@media(max-width:520px){.zhang_discover_shortcuts{padding:10px 18px;font-size:13px}}
+
+/* 张志翔 24002060419 | 2026-12-13 | GPT-5 Codex
+   按用户提供的游戏社区截图还原窄版深色信息流，桌面端保留手机页面比例。 */
+:root{--zhang_circle_green:#536342;--zhang_circle_green_soft:#687851;--zhang_circle_black:#181818;--zhang_circle_gray:#8b8b8b;--zhang_circle_yellow:#d5a800}
+html,body{min-height:100%;background:#080808;color:#f2f2f2}
+body{font-family:"PingFang SC","Microsoft YaHei",Arial,sans-serif}
+.zhang_circle_shell{display:block;width:min(924px,100%);min-height:100vh;margin:0 auto;overflow:hidden;background:#181818;box-shadow:none}
+.zhang_circle_hero{position:relative;top:auto;height:144px;padding:0 24px;color:#f4f4f4;background:#536342}
+.zhang_phone_status,.zhang_back_link{display:none!important}
+.zhang_circle_titlebar{height:72px;gap:12px;flex-wrap:nowrap;align-content:normal}
+.zhang_circle_logo{width:48px;height:48px;margin:0;border:2px solid #a8ec74}
+.zhang_circle_title_copy{flex:1;min-width:0;margin-right:0}
+.zhang_circle_title_copy h1{font-size:20px;letter-spacing:0}
+.zhang_circle_title_copy p{margin-top:3px;font-size:13px;color:rgba(255,255,255,.58)}
+.zhang_circle_title_copy p span{font-size:18px}
+.zhang_join_button_class{flex:0 0 74px;width:74px;min-width:74px;height:38px;margin:0;border-radius:22px;background:rgba(255,255,255,.11);font-size:16px}
+.zhang_circle_tools{width:auto;justify-content:flex-end;gap:10px;margin:0 0 0 12px}
+.zhang_circle_tools button,.zhang_circle_tools>a{width:30px;height:38px}
+.zhang_circle_tools button img,.zhang_circle_tools>a img{width:23px;height:23px}
+.zhang_more_button{display:flex!important}
+.zhang_hero_actions{display:flex;height:72px;margin:0;align-items:center}
+.zhang_hero_actions>a{width:100%;height:48px;border-radius:6px;background:rgba(255,255,255,.1);font-size:16px;color:rgba(255,255,255,.84)}
+.zhang_hero_actions>a>img{width:20px;height:20px;margin-right:10px}
+.zhang_circle_feed{min-height:calc(100vh - 144px);padding-bottom:0;border-radius:25px 25px 0 0;background:#181818;color:#f0f0f0}
+.zhang_feed_tabs{position:sticky;top:0;height:72px;justify-content:space-between;gap:16px;padding:0 24px;border-radius:25px 25px 0 0;background:#181818}
+.zhang_tab_list{gap:30px}
+.zhang_circle_tab{padding:0 0 4px;color:#969696;font-size:17px}
+.zhang_circle_tab.zhang_is_active{color:#f3f3f3}
+.zhang_circle_tab.zhang_is_active::after{bottom:12px;height:2px;background:#f4f4f4}
+.zhang_publish_button{min-width:92px;height:42px;border-radius:22px;background:#232323;color:#f0f0f0;font-size:16px;box-shadow:none}
+.zhang_publish_button b{font-size:23px}
+.zhang_feed_panel_class[hidden]{display:none}
+.zhang_empty_state{padding:64px 24px;color:#939393}
+.zhang_community_post{padding:22px 35px 24px;border-bottom:1px solid #363636;background:#181818;color:#eee}
+.zhang_post_author{gap:10px}
+.zhang_post_author>img{width:46px;height:46px;background:#272727}
+.zhang_post_author h2{margin:0 0 5px;color:#f5f5f5;font-size:17px;line-height:1.2}
+.zhang_post_author p{color:#898989;font-size:12px}
+.zhang_follow_button{width:70px;height:38px;background:#242424;color:#e8e8e8;font-size:15px;box-shadow:none}
+.zhang_follow_button.zhang_is_followed{background:#303030;color:#aaa}
+.zhang_post_copy{margin:14px 0 14px;color:#e9e9e9;font-size:18px;line-height:1.65;letter-spacing:0}
+.zhang_record_board{display:none}
+.zhang_post_game_scene{position:relative;display:block;width:min(100%,568px);height:clamp(330px,62vw,600px);margin:12px 0 14px;overflow:hidden;border-radius:12px;background:#252525}
+.zhang_post_game_scene>img{width:100%;height:100%;object-fit:cover;filter:saturate(.96)}
+.zhang_post_game_scene::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.76))}
+.zhang_post_game_scene>div{position:absolute;z-index:1;right:20px;bottom:18px;left:20px;color:#fff}
+.zhang_post_game_scene strong{display:block;font-size:19px}
+.zhang_post_game_scene span{display:block;margin-top:6px;color:rgba(255,255,255,.8);font-size:13px}
+.zhang_play_stamp{position:absolute!important;top:50%;left:50%!important;right:auto!important;bottom:auto!important;display:grid;place-items:center;width:62px;height:62px;transform:translate(-50%,-50%);border:1px solid rgba(255,255,255,.6);border-radius:50%;background:rgba(0,0,0,.25);font-size:24px}
+.zhang_featured_comment{margin:10px 0 15px;color:#a0a0a0;font-size:14px;line-height:1.5;white-space:normal}
+.zhang_featured_comment b{color:#e2b500;font-size:15px}
+.zhang_featured_comment span{color:#5d5d5d}
+.zhang_post_metrics{justify-content:space-around;padding-top:2px}
+.zhang_post_metrics a,.zhang_post_metrics button{display:flex;align-items:center;gap:8px;border:0;background:transparent;color:#828282;font-size:14px;text-decoration:none}
+.zhang_post_metrics img{width:23px;height:23px;opacity:.83}
+.zhang_post_metrics b{font-weight:400}
+.zhang_metric_like.zhang_is_liked{color:#e2b500}
+.zhang_compact_post{padding-top:20px;padding-bottom:23px}
+.zhang_compact_post .zhang_post_copy{margin-top:13px;margin-bottom:13px;font-size:17px}
+.zhang_compact_result{margin-bottom:14px;padding:0;border-radius:10px;background:#202020}
+.zhang_compact_result img{width:76px;height:76px;border-radius:10px}
+.zhang_compact_result strong{color:#eee;font-size:15px}
+.zhang_compact_result p{color:#999;font-size:12px}
+.zhang_official_badge{width:16px;height:16px;margin-left:4px;padding:0;border-radius:50%;background:#1496e8;color:#fff;font-size:0;vertical-align:-2px}
+.zhang_official_badge::after{content:"✓";display:block;text-align:center;font-size:11px;font-weight:800;line-height:16px}
+.zhang_official_post .zhang_post_author{margin-bottom:14px}
+.zhang_official_gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;overflow:hidden;margin:12px 0 15px;border-radius:8px}
+.zhang_official_gallery img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#202020}
+.zhang_official_notice{margin:12px 0 0;padding:18px;border-radius:0;background:#202020;color:#eee}
+.zhang_official_notice strong{font-size:17px;line-height:1.45}
+.zhang_official_notice p{display:-webkit-box;overflow:hidden;margin:8px 0 8px;color:#a2a2a2;font-size:14px;line-height:1.55;-webkit-box-orient:vertical;-webkit-line-clamp:3}
+.zhang_notice_read{margin:0;color:#9f9f9f;font-size:13px}
+.zhang_intro_post{padding:0 18px 24px;text-align:left}
+.zhang_intro_gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0 -18px 18px;overflow:hidden;border-radius:0 0 12px 12px}
+.zhang_intro_gallery img{width:100%;aspect-ratio:.84;object-fit:cover;background:#252525}
+.zhang_intro_card{padding:18px;border-radius:16px;background:#202020}
+.zhang_intro_brand{display:flex;align-items:center;gap:12px}
+.zhang_intro_brand img{width:62px;height:62px;border-radius:50%;object-fit:cover;background:#b8f36b}
+.zhang_intro_brand h2{margin:0;color:#f3f3f3;font-size:19px}
+.zhang_intro_brand p{margin:4px 0 0;color:#969696;font-size:13px}
+.zhang_intro_facts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.zhang_intro_facts span{padding:7px 10px;border-radius:7px;background:#292929;color:#c7c7c7;font-size:12px}
+.zhang_intro_description{margin:0 0 16px;color:#a5a5a5;font-size:14px;line-height:1.7}
+.zhang_intro_rules{margin:12px 0 18px;text-align:left}
+.zhang_intro_rules li{gap:10px;padding:11px 0;border-color:#353535}
+.zhang_intro_rules b{flex-basis:68px;color:#d6b200;font-size:13px}
+.zhang_intro_rules span{color:#aaa;font-size:13px}
+.zhang_level_list{margin:10px 0 16px}
+.zhang_level_list li{gap:10px;padding:10px 0;border-color:#343434}
+.zhang_level_list img{width:46px;height:46px;border-radius:8px}
+.zhang_level_list strong{color:#e9e9e9;font-size:14px}
+.zhang_level_list p{color:#939393}
+.zhang_level_list>li>span{background:#2b3227;color:#b5cc9c}
+.zhang_intro_play{height:46px;border-radius:24px;background:#00b6a8;font-size:16px;line-height:46px;text-align:center}
+.zhang_floating_sheep,.zhang_benefit_banner{display:none!important}
+.zhang_circle_hero{background:#536342}
+.zhang_hero_actions>a{height:48px;border-radius:6px;background:rgba(255,255,255,.1);font-size:16px}
+.zhang_post_game_scene{height:min(735px,79.5vw);border-radius:12px}
+@media(min-width:900px){
+  body{padding:0;background:#080808}
+  .zhang_circle_shell{width:min(924px,100%);min-height:100vh;display:block;border-radius:0;overflow:hidden}
+  .zhang_circle_hero{position:relative;top:auto;height:144px;padding:0 24px;border-radius:0}
+  .zhang_circle_titlebar{height:72px;flex-wrap:nowrap;align-content:normal}
+  .zhang_circle_logo{width:48px;height:48px;margin:0}
+  .zhang_circle_title_copy{flex:1}
+  .zhang_circle_tools{width:auto;justify-content:flex-end;margin:0 0 0 12px}
+  .zhang_hero_actions{grid-template-columns:none;margin:0}
+  .zhang_hero_actions>a{height:48px}
+  .zhang_circle_feed{min-height:calc(100vh - 144px);padding-bottom:0;border-radius:25px 25px 0 0;background:#181818}
+  .zhang_feed_tabs{top:0;border-radius:25px 25px 0 0}
+  .zhang_community_post{padding-right:35px;padding-left:35px}
+  .zhang_post_copy{font-size:18px}
+  .zhang_floating_sheep{display:none!important}
+}
+@media(max-width:600px){
+  .zhang_circle_hero{height:136px;padding:0 14px}
+  .zhang_circle_titlebar{height:68px;gap:8px}
+  .zhang_circle_logo{width:44px;height:44px}
+  .zhang_circle_title_copy h1{font-size:17px}
+  .zhang_circle_title_copy p{font-size:11px}
+  .zhang_join_button_class{flex-basis:58px;width:58px;min-width:58px;height:34px;font-size:14px}
+  .zhang_circle_tools{gap:3px;margin-left:3px}
+  .zhang_circle_tools button,.zhang_circle_tools>a{width:24px;height:34px}
+  .zhang_circle_tools button img,.zhang_circle_tools>a img{width:20px;height:20px}
+  .zhang_hero_actions{height:68px}
+  .zhang_hero_actions>a{height:46px;font-size:15px}
+  .zhang_circle_feed{min-height:calc(100vh - 136px);border-radius:22px 22px 0 0}
+  .zhang_feed_tabs{height:64px;gap:8px;padding:0 14px;border-radius:22px 22px 0 0}
+  .zhang_tab_list{gap:clamp(12px,4vw,24px)}
+  .zhang_circle_tab{font-size:15px}
+  .zhang_circle_tab.zhang_is_active::after{bottom:10px}
+  .zhang_publish_button{flex-basis:78px;min-width:78px;width:78px;height:38px;font-size:14px}
+  .zhang_publish_button b{font-size:19px}
+  .zhang_community_post{padding:18px 16px 20px}
+  .zhang_post_author{gap:9px}
+  .zhang_post_author>img{width:42px;height:42px}
+  .zhang_post_author h2{font-size:15px}
+  .zhang_post_author p{font-size:10px}
+  .zhang_follow_button{width:58px;height:32px;font-size:13px}
+  .zhang_post_copy,.zhang_compact_post .zhang_post_copy{font-size:15px}
+  .zhang_post_game_scene{height:clamp(300px,115vw,480px);border-radius:10px}
+  .zhang_post_game_scene>div{right:14px;bottom:14px;left:14px}
+  .zhang_post_metrics a,.zhang_post_metrics button{gap:5px;font-size:12px}
+  .zhang_post_metrics img{width:20px;height:20px}
+  .zhang_intro_card{padding:15px}
+}
+@media(max-width:360px){
+  .zhang_circle_hero{padding-right:10px;padding-left:10px}
+  .zhang_circle_tools button:nth-child(2){display:grid}
+  .zhang_tab_list{gap:10px}
+  .zhang_circle_tab{font-size:13px}
+  .zhang_publish_button{flex-basis:68px;min-width:68px;width:68px;font-size:12px}
+}

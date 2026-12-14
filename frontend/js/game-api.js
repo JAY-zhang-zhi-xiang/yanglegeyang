@@ -29,6 +29,10 @@ window.SheepAPI = (function () {
 
   function request(method, path, body) {
     var opt = { method: method, headers: {} };
+    try {
+      var token = localStorage.getItem('zhang_access_token');
+      if (token) opt.headers.authorization = 'Bearer ' + token;
+    } catch (e) {}
     if (body) {
       opt.headers['content-type'] = 'application/json';
       opt.body = JSON.stringify(body);
@@ -38,7 +42,7 @@ window.SheepAPI = (function () {
         var data = null;
         try { data = JSON.parse(text); } catch (e) { data = null; }
         if (!res.ok) {
-          var err = new Error((data && data.error) || ('HTTP ' + res.status));
+          var err = new Error((data && (data.error || data.msg)) || ('HTTP ' + res.status));
           err.status = res.status;
           err.data = data;
           throw err;
@@ -69,6 +73,9 @@ window.SheepAPI = (function () {
     },
     profile: function () {
       return request('GET', '/api/game/profile?device=' + encodeURIComponent(device()));
+    },
+    saveNickname: function (value) {
+      return request('POST', '/api/game/nickname', { device: device(), nickname: value });
     }
   };
 })();

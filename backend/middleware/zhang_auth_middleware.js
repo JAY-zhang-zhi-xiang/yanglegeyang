@@ -17,6 +17,13 @@ function zhang_require_auth(zhang_req, zhang_res, zhang_next) {
   zhang_next();
 }
 
+function zhang_optional_auth(zhang_req, zhang_res, zhang_next) {
+  const zhang_header = String(zhang_req.headers.authorization || '');
+  const zhang_token = zhang_header.startsWith('Bearer ') ? zhang_header.slice(7) : '';
+  zhang_req.zhang_user = zhang_verify_token(zhang_token);
+  zhang_next();
+}
+
 function zhang_require_admin(zhang_req, zhang_res, zhang_next) {
   zhang_require_auth(zhang_req, zhang_res, function zhang_check_role() {
     if (zhang_req.zhang_user.zhang_role !== 'admin') {
@@ -26,4 +33,4 @@ function zhang_require_admin(zhang_req, zhang_res, zhang_next) {
   });
 }
 
-module.exports = { zhang_require_auth, zhang_require_admin };
+module.exports = { zhang_require_auth, zhang_require_admin, zhang_optional_auth };

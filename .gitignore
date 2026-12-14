@@ -1,6 +1,7 @@
 node_modules/
 data/
 artifacts/
+.codex-doc-report/
 .env
 backend/.env
 *.db

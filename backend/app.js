@@ -33,6 +33,9 @@ zhang_app.get('/api/health', async function zhang_health(zhang_req, zhang_res) {
 });
 
 zhang_app.use('/api', zhang_routes);
+zhang_app.get(['/list.html', '/detail.html'], function zhang_removed_level_pages(zhang_req, zhang_res) {
+  return zhang_res.redirect(302, '/game.html');
+});
 zhang_app.use(zhang_express.static(zhang_frontend_dir));
 
 zhang_app.use('/api', function zhang_api_not_found(zhang_req, zhang_res) {

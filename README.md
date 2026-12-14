@@ -6,7 +6,7 @@
 
 技术路径：原生 HTML/CSS/JavaScript + Node.js/Express + MySQL
 
-课程版在保留原游戏玩法和首页视觉的基础上，增加关卡列表与详情、玩家账户、个人中心、社区、管理后台、MySQL 数据、接口和 AI 闯关建议。
+课程版在保留原游戏玩法和首页视觉的基础上，增加玩家账户、个人中心、社区、管理后台、MySQL 数据、在线排行榜和 AI 闯关建议。独立关卡列表与详情页已按产品方向移除，关卡由游戏内流程和后台统一管理。
 
 ## 运行要求
 
@@ -43,8 +43,9 @@
 5. 打开：
 
    - 游戏首页：[http://localhost:419/](http://localhost:419/)
-   - 关卡列表：[http://localhost:419/list.html](http://localhost:419/list.html)
    - 游戏社区：[http://localhost:419/community.html](http://localhost:419/community.html)
+   - 游戏公告：[http://localhost:419/announcements.html](http://localhost:419/announcements.html)
+   - 职业图鉴：[http://localhost:419/album.html](http://localhost:419/album.html)
    - 管理后台：[http://localhost:419/admin.html](http://localhost:419/admin.html)
    - 服务健康检查：[http://localhost:419/api/health](http://localhost:419/api/health)
 
@@ -59,15 +60,17 @@
 
 ## 页面与交互
 
-前台页面：游戏首页/玩法、关卡列表、URL 参数详情、登录、注册、个人中心、游戏社区；另有管理后台页面。
+前台功能页共 8 个：游戏首页/玩法、游戏社区、游戏公告列表、公告详情、职业图鉴、登录、注册、个人中心。`index.html` 仅为跳转入口，不计入 8 页；管理后台另计。独立关卡列表和详情保持删除。
 
-JavaScript 效果包括游戏操作与设置保存、关卡关键词搜索、难度筛选、列表分页、社区分类 Tab、登录注册校验、登录状态保持及 AI 闯关建议。详情页通过 `detail.html?id=关卡ID` 加载数据库详情。
+公告提供数据库关键词搜索和分页，`announcement.html?id=公告ID` 加载同一公告表的已发布内容，返回列表时保留关键词与页码。图鉴提供职业名称搜索、类别筛选和可用键盘关闭的大图对话框。公告和卡牌均由既有后台维护，未发布公告和停用卡牌不会公开展示。三个新增页面适配 PC 与手机。
+
+JavaScript 效果包括游戏操作与设置保存、在线关卡加载、真实排行榜、社区分类 Tab、点赞/取消点赞、评论弹层与发布、分享动态链接、登录注册校验、登录状态保持及 AI 闯关建议。点赞和评论按登录用户保存到 MySQL，列表数字来自数据库；访客可看评论，需登录后互动。分享优先调用设备系统分享，桌面端则复制动态地址。游戏通过 `/api/game/*` 兼容接口读取 MySQL 关卡和成绩；登录玩家的通关成绩会写入排行榜，游客可以查看排行榜但不会写入成绩。
 
 动画包括游戏 Canvas 绘制、吉祥物 CSS 关键帧浮动、按钮和界面状态的 CSS transition。静态图片与 SVG 图标存放于 `frontend/images/`，前端不依赖 CDN、UI 框架或前端构建框架。
 
 ## 后端与数据库
 
-- 接口统一使用 `/api/` 前缀和 `{ code, msg, data }` 响应结构。
+- 课程内容接口使用 `/api/` 前缀和 `{ code, msg, data }` 响应结构；`/api/game/*` 保留原游戏协议。
 - 关卡列表支持关键词、难度、分页；详情按 ID 查询。
 - 后台管理关卡、职业卡牌和公告三类实体，支持列表、搜索、分页和 CRUD。
 - 管理统计图表由 MySQL 查询结果驱动；管理接口使用管理员 Token 鉴权。
@@ -83,7 +86,7 @@ npm run test:course
 npm test
 ```
 
-`test:course` 使用当前课程数据库验证服务健康、关卡列表/详情/搜索、社区分类以及未登录后台接口拦截。执行前需准备 MySQL、导入课程 SQL 并配置 `backend/.env`。`npm test` 还会运行原游戏网页、核心规则、API、小程序与管理后台回归测试。
+`test:course` 使用当前课程数据库验证服务健康、游戏在线加载、排行榜、旧关卡页重定向、关卡数据接口、社区分类、点赞和评论的鉴权/写入/读取/取消，以及未登录后台接口拦截。互动接口回归测试会清理临时评论和点赞，不留下模拟互动量。执行前需准备 MySQL、导入课程 SQL 并配置 `backend/.env`。`npm test` 还会运行原游戏网页、核心规则、API、小程序与管理后台回归测试。
 
 ## 课程开发记录与提交材料
 
@@ -92,4 +95,4 @@ npm test
 - 接口文档：`backend/zhang_interface.md`
 - 数据库文档：`backend/zhang_database.md`
 
-项目报告和演示视频由学生本人完成并提交。报告需按课程模板包含页面运行截图、参考图、接口/数据库/后台/发布及 AI 使用佐证；视频需为 1–3 分钟 MP4，并由本人出镜或语音讲解。
+项目报告已按课程模板生成，并随新增页面同步截图和页面数量。演示视频仍需学生本人出镜或语音讲解，时长 1–3 分钟。当前仅核实本地运行，不将 localhost 写为公网发布证明。
